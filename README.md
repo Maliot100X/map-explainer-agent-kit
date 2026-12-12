@@ -44,6 +44,11 @@ with situational sound effects. **No video model. No editor. No stock footage.**
 
 <img src="docs/images/serbia-sheet.jpg" alt="Contact sheet from the Serbia explainer" width="860">
 
+**▶️ Watch them right here** (or download from the [latest release](https://github.com/Maliot100X/map-explainer-agent-kit/releases/latest)):
+
+<video controls width="360" src="https://github.com/Maliot100X/map-explainer-agent-kit/raw/main/demos/sahara-amazon-map-explainer.mp4"></video>
+<video controls width="360" src="https://github.com/Maliot100X/map-explainer-agent-kit/raw/main/demos/serbia-baric-explosion-map-explainer.mp4"></video>
+
 ---
 
 ## 🚀 Quick install
@@ -260,7 +265,9 @@ map-explainer-agent-kit/
 ├── demos/                       finished MP4s from the examples
 ├── docs/images/                 covers, contact sheets, preview
 └── originals/                   the exact files as originally sent,
-                                 including map-explainer.zip
+                                 including map-explainer.zip +
+                                 exact-files-as-sent.zip fallback bundle
+                                 (see originals/README.md if setup errors)
 ```
 
 ## 🧰 The tools behind it
