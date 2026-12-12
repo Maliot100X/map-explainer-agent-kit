@@ -1,0 +1,151 @@
+{
+ "duration": 30.314,
+ "sentences": [
+  {
+   "i": 0,
+   "text": "The Amazon is the biggest rainforest on Earth, but its soil is surprisingly poor.",
+   "start": 0.15,
+   "end": 5.289,
+   "words": [
+    "The",
+    "Amazon",
+    "is",
+    "the",
+    "biggest",
+    "rainforest",
+    "on",
+    "Earth,",
+    "but",
+    "its",
+    "soil",
+    "is",
+    "surprisingly",
+    "poor."
+   ],
+   "heard": "The Amazon is the biggest rainforest on Earth, but its soil is surprisingly poor.",
+   "first_word": 0.0,
+   "last_word": 5.24
+  },
+  {
+   "i": 1,
+   "text": "Heavy rain washes nutrients like phosphorus away, year after year.",
+   "start": 5.569,
+   "end": 9.778,
+   "words": [
+    "Heavy",
+    "rain",
+    "washes",
+    "nutrients",
+    "like",
+    "phosphorus",
+    "away,",
+    "year",
+    "after",
+    "year."
+   ],
+   "heard": "Heavy rain washes nutrients like phosphorus away, year after year.",
+   "first_word": 5.68,
+   "last_word": 9.7
+  },
+  {
+   "i": 2,
+   "text": "So where does the refill come from? From here, the Sahara.",
+   "start": 10.058,
+   "end": 13.145,
+   "words": [
+    "So",
+    "where",
+    "does",
+    "the",
+    "refill",
+    "come",
+    "from?",
+    "From",
+    "here,",
+    "the",
+    "Sahara."
+   ],
+   "heard": "So where does the refill come from? From here, the Sahara.",
+   "first_word": 10.06,
+   "last_word": 12.88
+  },
+  {
+   "i": 3,
+   "text": "Winds lift dust from an ancient lake bed and carry it west across the Atlantic.",
+   "start": 13.425,
+   "end": 18.364,
+   "words": [
+    "Winds",
+    "lift",
+    "dust",
+    "from",
+    "an",
+    "ancient",
+    "lake",
+    "bed",
+    "and",
+    "carry",
+    "it",
+    "west",
+    "across",
+    "the",
+    "Atlantic."
+   ],
+   "heard": "Winds lift dust from an ancient lake bed and carry it west across the Atlantic.",
+   "first_word": 13.74,
+   "last_word": 18.14
+  },
+  {
+   "i": 4,
+   "text": "About twenty seven point seven million tons of it settle on the Amazon basin every year.",
+   "start": 18.644,
+   "end": 24.03,
+   "words": [
+    "About",
+    "twenty",
+    "seven",
+    "point",
+    "seven",
+    "million",
+    "tons",
+    "of",
+    "it",
+    "settle",
+    "on",
+    "the",
+    "Amazon",
+    "basin",
+    "every",
+    "year."
+   ],
+   "heard": "About twenty seven point seven million tons of it settle on the Amazon basin every year.",
+   "first_word": 18.66,
+   "last_word": 24.04
+  },
+  {
+   "i": 5,
+   "text": "Carrying about twenty two thousand tons of phosphorus, roughly what the rain takes away.",
+   "start": 24.31,
+   "end": 29.714,
+   "words": [
+    "Carrying",
+    "about",
+    "twenty",
+    "two",
+    "thousand",
+    "tons",
+    "of",
+    "phosphorus,",
+    "roughly",
+    "what",
+    "the",
+    "rain",
+    "takes",
+    "away."
+   ],
+   "heard": "Carrying about twenty two thousand tons of phosphorus, roughly what the rain takes away.",
+   "first_word": 24.44,
+   "last_word": 29.62
+  }
+ ]
+}

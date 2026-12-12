@@ -1,0 +1,9 @@
+node_modules/
+package.json
+package-lock.json
+.install-test/
+skill/map-explainer/voice-env/
+skill/map-explainer/models/
+**/out/
+__pycache__/
+.DS_Store

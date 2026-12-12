@@ -1,0 +1,973 @@
+{
+ "duration": 54.567,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "words": [
+  {
+   "word": "seen.",
+   "start": 0.0,
+   "end": 0.22,
+   "prob": 0.0,
+   "sentence": 0
+  },
+  {
+   "word": "At",
+   "start": 0.22,
+   "end": 0.26,
+   "prob": 0.72,
+   "sentence": 0
+  },
+  {
+   "word": "half",
+   "start": 0.26,
+   "end": 0.52,
+   "prob": 0.925,
+   "sentence": 0
+  },
+  {
+   "word": "past",
+   "start": 0.52,
+   "end": 0.8,
+   "prob": 0.511,
+   "sentence": 0
+  },
+  {
+   "word": "three",
+   "start": 0.8,
+   "end": 1.18,
+   "prob": 0.771,
+   "sentence": 0
+  },
+  {
+   "word": "this",
+   "start": 1.18,
+   "end": 1.36,
+   "prob": 0.98,
+   "sentence": 0
+  },
+  {
+   "word": "morning,",
+   "start": 1.36,
+   "end": 1.74,
+   "prob": 0.996,
+   "sentence": 0
+  },
+  {
+   "word": "a",
+   "start": 2.28,
+   "end": 2.34,
+   "prob": 0.99,
+   "sentence": 0
+  },
+  {
+   "word": "town",
+   "start": 2.34,
+   "end": 2.7,
+   "prob": 0.997,
+   "sentence": 0
+  },
+  {
+   "word": "near",
+   "start": 2.7,
+   "end": 2.96,
+   "prob": 0.992,
+   "sentence": 0
+  },
+  {
+   "word": "Belgrade",
+   "start": 2.96,
+   "end": 3.44,
+   "prob": 0.985,
+   "sentence": 0
+  },
+  {
+   "word": "woke",
+   "start": 3.44,
+   "end": 3.74,
+   "prob": 0.964,
+   "sentence": 0
+  },
+  {
+   "word": "to",
+   "start": 3.74,
+   "end": 3.96,
+   "prob": 0.992,
+   "sentence": 0
+  },
+  {
+   "word": "an",
+   "start": 3.96,
+   "end": 4.06,
+   "prob": 0.99,
+   "sentence": 0
+  },
+  {
+   "word": "earthquake",
+   "start": 4.06,
+   "end": 4.48,
+   "prob": 0.992,
+   "sentence": 0
+  },
+  {
+   "word": "that",
+   "start": 4.48,
+   "end": 4.74,
+   "prob": 0.993,
+   "sentence": 0
+  },
+  {
+   "word": "was",
+   "start": 4.74,
+   "end": 4.86,
+   "prob": 0.995,
+   "sentence": 0
+  },
+  {
+   "word": "not",
+   "start": 4.86,
+   "end": 5.14,
+   "prob": 0.997,
+   "sentence": 0
+  },
+  {
+   "word": "an",
+   "start": 5.14,
+   "end": 5.28,
+   "prob": 0.993,
+   "sentence": 0
+  },
+  {
+   "word": "earthquake.",
+   "start": 5.28,
+   "end": 5.76,
+   "prob": 0.994,
+   "sentence": 0
+  },
+  {
+   "word": "More",
+   "start": 6.24,
+   "end": 6.46,
+   "prob": 0.994,
+   "sentence": 1
+  },
+  {
+   "word": "than",
+   "start": 6.46,
+   "end": 6.72,
+   "prob": 0.994,
+   "sentence": 1
+  },
+  {
+   "word": "ten",
+   "start": 6.72,
+   "end": 6.94,
+   "prob": 0.568,
+   "sentence": 1
+  },
+  {
+   "word": "explosions",
+   "start": 6.94,
+   "end": 7.62,
+   "prob": 0.991,
+   "sentence": 1
+  },
+  {
+   "word": "ripped",
+   "start": 7.62,
+   "end": 8.04,
+   "prob": 0.977,
+   "sentence": 1
+  },
+  {
+   "word": "through",
+   "start": 8.04,
+   "end": 8.38,
+   "prob": 0.991,
+   "sentence": 1
+  },
+  {
+   "word": "the",
+   "start": 8.38,
+   "end": 8.54,
+   "prob": 0.987,
+   "sentence": 1
+  },
+  {
+   "word": "Perva",
+   "start": 8.54,
+   "end": 8.82,
+   "prob": 0.201,
+   "sentence": 1
+  },
+  {
+   "word": "Iskra",
+   "start": 8.82,
+   "end": 9.28,
+   "prob": 0.49,
+   "sentence": 1
+  },
+  {
+   "word": "explosives",
+   "start": 9.28,
+   "end": 9.8,
+   "prob": 0.374,
+   "sentence": 1
+  },
+  {
+   "word": "factory",
+   "start": 9.8,
+   "end": 10.34,
+   "prob": 0.963,
+   "sentence": 1
+  },
+  {
+   "word": "in",
+   "start": 10.34,
+   "end": 10.58,
+   "prob": 0.941,
+   "sentence": 1
+  },
+  {
+   "word": "Barich,",
+   "start": 10.58,
+   "end": 11.0,
+   "prob": 0.461,
+   "sentence": 1
+  },
+  {
+   "word": "in",
+   "start": 11.38,
+   "end": 11.58,
+   "prob": 0.986,
+   "sentence": 1
+  },
+  {
+   "word": "just",
+   "start": 11.58,
+   "end": 11.78,
+   "prob": 0.995,
+   "sentence": 1
+  },
+  {
+   "word": "fifteen",
+   "start": 11.78,
+   "end": 12.18,
+   "prob": 0.559,
+   "sentence": 1
+  },
+  {
+   "word": "minutes.",
+   "start": 12.18,
+   "end": 12.6,
+   "prob": 0.997,
+   "sentence": 1
+  },
+  {
+   "word": "The",
+   "start": 12.98,
+   "end": 13.16,
+   "prob": 0.99,
+   "sentence": 2
+  },
+  {
+   "word": "first",
+   "start": 13.16,
+   "end": 13.42,
+   "prob": 0.998,
+   "sentence": 2
+  },
+  {
+   "word": "blast",
+   "start": 13.42,
+   "end": 13.82,
+   "prob": 0.999,
+   "sentence": 2
+  },
+  {
+   "word": "hit",
+   "start": 13.82,
+   "end": 14.06,
+   "prob": 0.994,
+   "sentence": 2
+  },
+  {
+   "word": "a",
+   "start": 14.06,
+   "end": 14.2,
+   "prob": 0.994,
+   "sentence": 2
+  },
+  {
+   "word": "building",
+   "start": 14.2,
+   "end": 14.46,
+   "prob": 0.998,
+   "sentence": 2
+  },
+  {
+   "word": "where",
+   "start": 14.46,
+   "end": 14.76,
+   "prob": 0.98,
+   "sentence": 2
+  },
+  {
+   "word": "explosives",
+   "start": 14.76,
+   "end": 15.38,
+   "prob": 0.982,
+   "sentence": 2
+  },
+  {
+   "word": "are",
+   "start": 15.38,
+   "end": 15.6,
+   "prob": 0.968,
+   "sentence": 2
+  },
+  {
+   "word": "dried,",
+   "start": 15.6,
+   "end": 16.04,
+   "prob": 0.985,
+   "sentence": 2
+  },
+  {
+   "word": "and",
+   "start": 16.42,
+   "end": 16.64,
+   "prob": 0.998,
+   "sentence": 2
+  },
+  {
+   "word": "flying",
+   "start": 16.64,
+   "end": 16.96,
+   "prob": 0.997,
+   "sentence": 2
+  },
+  {
+   "word": "equipment",
+   "start": 16.96,
+   "end": 17.44,
+   "prob": 0.994,
+   "sentence": 2
+  },
+  {
+   "word": "set",
+   "start": 17.44,
+   "end": 17.76,
+   "prob": 0.996,
+   "sentence": 2
+  },
+  {
+   "word": "off",
+   "start": 17.76,
+   "end": 17.96,
+   "prob": 0.992,
+   "sentence": 2
+  },
+  {
+   "word": "a",
+   "start": 17.96,
+   "end": 18.14,
+   "prob": 0.995,
+   "sentence": 2
+  },
+  {
+   "word": "chain",
+   "start": 18.14,
+   "end": 18.44,
+   "prob": 0.997,
+   "sentence": 2
+  },
+  {
+   "word": "reaction.",
+   "start": 18.44,
+   "end": 19.02,
+   "prob": 0.993,
+   "sentence": 2
+  },
+  {
+   "word": "Seismologists",
+   "start": 19.54,
+   "end": 20.06,
+   "prob": 0.969,
+   "sentence": 3
+  },
+  {
+   "word": "recorded",
+   "start": 20.06,
+   "end": 20.68,
+   "prob": 0.995,
+   "sentence": 3
+  },
+  {
+   "word": "a",
+   "start": 20.68,
+   "end": 20.94,
+   "prob": 0.996,
+   "sentence": 3
+  },
+  {
+   "word": "magnitude",
+   "start": 20.94,
+   "end": 21.36,
+   "prob": 0.983,
+   "sentence": 3
+  },
+  {
+   "word": "two",
+   "start": 21.36,
+   "end": 21.82,
+   "prob": 0.119,
+   "sentence": 3
+  },
+  {
+   "word": "point",
+   "start": 21.82,
+   "end": 22.14,
+   "prob": 0.677,
+   "sentence": 3
+  },
+  {
+   "word": "eight",
+   "start": 22.14,
+   "end": 22.44,
+   "prob": 0.992,
+   "sentence": 3
+  },
+  {
+   "word": "tremor,",
+   "start": 22.44,
+   "end": 22.84,
+   "prob": 0.974,
+   "sentence": 3
+  },
+  {
+   "word": "and",
+   "start": 23.2,
+   "end": 23.4,
+   "prob": 0.998,
+   "sentence": 3
+  },
+  {
+   "word": "homes",
+   "start": 23.4,
+   "end": 23.7,
+   "prob": 0.998,
+   "sentence": 3
+  },
+  {
+   "word": "across",
+   "start": 23.7,
+   "end": 23.98,
+   "prob": 0.997,
+   "sentence": 3
+  },
+  {
+   "word": "the",
+   "start": 23.98,
+   "end": 24.2,
+   "prob": 0.996,
+   "sentence": 3
+  },
+  {
+   "word": "town",
+   "start": 24.2,
+   "end": 24.52,
+   "prob": 0.997,
+   "sentence": 3
+  },
+  {
+   "word": "lost",
+   "start": 24.52,
+   "end": 24.78,
+   "prob": 0.994,
+   "sentence": 3
+  },
+  {
+   "word": "windows,",
+   "start": 24.78,
+   "end": 25.38,
+   "prob": 0.992,
+   "sentence": 3
+  },
+  {
+   "word": "roofs",
+   "start": 25.94,
+   "end": 26.12,
+   "prob": 0.996,
+   "sentence": 3
+  },
+  {
+   "word": "and",
+   "start": 26.12,
+   "end": 26.42,
+   "prob": 0.373,
+   "sentence": 3
+  },
+  {
+   "word": "walls.",
+   "start": 26.42,
+   "end": 26.76,
+   "prob": 0.997,
+   "sentence": 3
+  },
+  {
+   "word": "At",
+   "start": 27.34,
+   "end": 27.46,
+   "prob": 0.99,
+   "sentence": 4
+  },
+  {
+   "word": "least",
+   "start": 27.46,
+   "end": 27.7,
+   "prob": 0.996,
+   "sentence": 4
+  },
+  {
+   "word": "eleven",
+   "start": 27.7,
+   "end": 28.04,
+   "prob": 0.857,
+   "sentence": 4
+  },
+  {
+   "word": "people",
+   "start": 28.04,
+   "end": 28.38,
+   "prob": 0.097,
+   "sentence": 4
+  },
+  {
+   "word": "were",
+   "start": 28.38,
+   "end": 28.68,
+   "prob": 0.99,
+   "sentence": 4
+  },
+  {
+   "word": "killed,",
+   "start": 28.68,
+   "end": 29.1,
+   "prob": 0.998,
+   "sentence": 4
+  },
+  {
+   "word": "including",
+   "start": 29.94,
+   "end": 29.94,
+   "prob": 0.998,
+   "sentence": 4
+  },
+  {
+   "word": "a",
+   "start": 29.94,
+   "end": 30.18,
+   "prob": 0.995,
+   "sentence": 4
+  },
+  {
+   "word": "firefighter,",
+   "start": 30.18,
+   "end": 30.76,
+   "prob": 0.972,
+   "sentence": 4
+  },
+  {
+   "word": "and",
+   "start": 31.46,
+   "end": 31.52,
+   "prob": 0.994,
+   "sentence": 4
+  },
+  {
+   "word": "one",
+   "start": 31.52,
+   "end": 31.7,
+   "prob": 0.025,
+   "sentence": 4
+  },
+  {
+   "word": "thousand",
+   "start": 31.7,
+   "end": 31.92,
+   "prob": 0.935,
+   "sentence": 4
+  },
+  {
+   "word": "seven",
+   "start": 31.92,
+   "end": 32.42,
+   "prob": 0.935,
+   "sentence": 4
+  },
+  {
+   "word": "hundred",
+   "start": 32.42,
+   "end": 32.82,
+   "prob": 0.983,
+   "sentence": 4
+  },
+  {
+   "word": "and",
+   "start": 32.82,
+   "end": 33.04,
+   "prob": 0.963,
+   "sentence": 4
+  },
+  {
+   "word": "seventy",
+   "start": 33.04,
+   "end": 33.3,
+   "prob": 0.986,
+   "sentence": 4
+  },
+  {
+   "word": "two",
+   "start": 33.3,
+   "end": 33.68,
+   "prob": 0.366,
+   "sentence": 4
+  },
+  {
+   "word": "people",
+   "start": 33.68,
+   "end": 34.02,
+   "prob": 0.993,
+   "sentence": 4
+  },
+  {
+   "word": "sought",
+   "start": 34.02,
+   "end": 34.36,
+   "prob": 0.998,
+   "sentence": 4
+  },
+  {
+   "word": "medical",
+   "start": 34.36,
+   "end": 34.74,
+   "prob": 0.999,
+   "sentence": 4
+  },
+  {
+   "word": "help.",
+   "start": 34.74,
+   "end": 35.22,
+   "prob": 0.999,
+   "sentence": 4
+  },
+  {
+   "word": "Authorities",
+   "start": 36.18,
+   "end": 36.18,
+   "prob": 0.996,
+   "sentence": 5
+  },
+  {
+   "word": "evacuated",
+   "start": 36.18,
+   "end": 36.88,
+   "prob": 0.998,
+   "sentence": 5
+  },
+  {
+   "word": "Barich,",
+   "start": 36.88,
+   "end": 37.38,
+   "prob": 0.43,
+   "sentence": 5
+  },
+  {
+   "word": "a",
+   "start": 37.82,
+   "end": 37.96,
+   "prob": 0.996,
+   "sentence": 5
+  },
+  {
+   "word": "town",
+   "start": 37.96,
+   "end": 38.24,
+   "prob": 0.999,
+   "sentence": 5
+  },
+  {
+   "word": "of",
+   "start": 38.24,
+   "end": 38.44,
+   "prob": 0.989,
+   "sentence": 5
+  },
+  {
+   "word": "about",
+   "start": 38.44,
+   "end": 38.64,
+   "prob": 0.997,
+   "sentence": 5
+  },
+  {
+   "word": "six",
+   "start": 38.64,
+   "end": 38.94,
+   "prob": 0.823,
+   "sentence": 5
+  },
+  {
+   "word": "thousand",
+   "start": 38.94,
+   "end": 39.32,
+   "prob": 0.99,
+   "sentence": 5
+  },
+  {
+   "word": "people,",
+   "start": 39.32,
+   "end": 39.9,
+   "prob": 0.998,
+   "sentence": 5
+  },
+  {
+   "word": "fearing",
+   "start": 40.16,
+   "end": 40.5,
+   "prob": 0.997,
+   "sentence": 5
+  },
+  {
+   "word": "more",
+   "start": 40.5,
+   "end": 40.82,
+   "prob": 0.997,
+   "sentence": 5
+  },
+  {
+   "word": "explosions.",
+   "start": 40.82,
+   "end": 41.46,
+   "prob": 0.994,
+   "sentence": 5
+  },
+  {
+   "word": "Investigators",
+   "start": 42.62,
+   "end": 42.62,
+   "prob": 0.986,
+   "sentence": 6
+  },
+  {
+   "word": "say",
+   "start": 42.62,
+   "end": 43.02,
+   "prob": 0.997,
+   "sentence": 6
+  },
+  {
+   "word": "the",
+   "start": 43.02,
+   "end": 43.22,
+   "prob": 0.995,
+   "sentence": 6
+  },
+  {
+   "word": "cause",
+   "start": 43.22,
+   "end": 43.56,
+   "prob": 0.997,
+   "sentence": 6
+  },
+  {
+   "word": "is",
+   "start": 43.56,
+   "end": 43.76,
+   "prob": 0.999,
+   "sentence": 6
+  },
+  {
+   "word": "still",
+   "start": 43.76,
+   "end": 44.02,
+   "prob": 0.997,
+   "sentence": 6
+  },
+  {
+   "word": "unknown,",
+   "start": 44.02,
+   "end": 44.64,
+   "prob": 0.996,
+   "sentence": 6
+  },
+  {
+   "word": "and",
+   "start": 45.26,
+   "end": 45.34,
+   "prob": 0.997,
+   "sentence": 6
+  },
+  {
+   "word": "Serbia's",
+   "start": 45.34,
+   "end": 45.86,
+   "prob": 0.993,
+   "sentence": 6
+  },
+  {
+   "word": "defence",
+   "start": 45.86,
+   "end": 46.14,
+   "prob": 0.061,
+   "sentence": 6
+  },
+  {
+   "word": "minister",
+   "start": 46.14,
+   "end": 46.56,
+   "prob": 0.993,
+   "sentence": 6
+  },
+  {
+   "word": "says",
+   "start": 46.56,
+   "end": 46.94,
+   "prob": 0.983,
+   "sentence": 6
+  },
+  {
+   "word": "sabotage",
+   "start": 46.94,
+   "end": 47.58,
+   "prob": 0.982,
+   "sentence": 6
+  },
+  {
+   "word": "cannot",
+   "start": 47.58,
+   "end": 48.06,
+   "prob": 0.978,
+   "sentence": 6
+  },
+  {
+   "word": "be",
+   "start": 48.06,
+   "end": 48.34,
+   "prob": 0.998,
+   "sentence": 6
+  },
+  {
+   "word": "ruled",
+   "start": 48.34,
+   "end": 48.6,
+   "prob": 0.999,
+   "sentence": 6
+  },
+  {
+   "word": "out.",
+   "start": 48.6,
+   "end": 48.92,
+   "prob": 0.998,
+   "sentence": 6
+  },
+  {
+   "word": "But",
+   "start": 49.22,
+   "end": 49.3,
+   "prob": 0.992,
+   "sentence": 7
+  },
+  {
+   "word": "no",
+   "start": 49.3,
+   "end": 49.54,
+   "prob": 0.974,
+   "sentence": 7
+  },
+  {
+   "word": "evidence",
+   "start": 49.54,
+   "end": 49.92,
+   "prob": 0.999,
+   "sentence": 7
+  },
+  {
+   "word": "has",
+   "start": 49.92,
+   "end": 50.24,
+   "prob": 0.998,
+   "sentence": 7
+  },
+  {
+   "word": "been",
+   "start": 50.24,
+   "end": 50.48,
+   "prob": 0.998,
+   "sentence": 7
+  },
+  {
+   "word": "presented,",
+   "start": 50.48,
+   "end": 51.02,
+   "prob": 0.998,
+   "sentence": 7
+  },
+  {
+   "word": "and",
+   "start": 51.02,
+   "end": 51.6,
+   "prob": 0.622,
+   "sentence": 7
+  },
+  {
+   "word": "Serbia",
+   "start": 51.6,
+   "end": 52.04,
+   "prob": 0.997,
+   "sentence": 7
+  },
+  {
+   "word": "has",
+   "start": 52.04,
+   "end": 52.3,
+   "prob": 0.996,
+   "sentence": 7
+  },
+  {
+   "word": "declared",
+   "start": 52.3,
+   "end": 52.7,
+   "prob": 0.998,
+   "sentence": 7
+  },
+  {
+   "word": "three",
+   "start": 52.7,
+   "end": 53.1,
+   "prob": 0.872,
+   "sentence": 7
+  },
+  {
+   "word": "days",
+   "start": 53.1,
+   "end": 53.38,
+   "prob": 0.996,
+   "sentence": 7
+  },
+  {
+   "word": "of",
+   "start": 53.38,
+   "end": 53.56,
+   "prob": 0.998,
+   "sentence": 7
+  },
+  {
+   "word": "mourning.",
+   "start": 53.56,
+   "end": 53.82,
+   "prob": 0.994,
+   "sentence": 7
+  }
+ ]
+}
