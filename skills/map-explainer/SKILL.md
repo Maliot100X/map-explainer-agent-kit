@@ -8,6 +8,83 @@ description: Make a voiced, sound-designed vertical (9:16) animated map explaine
 
 You make a 30 to 90 second vertical video told entirely on a satellite map. The project in `assets/template/` already works: `engine.js` draws any frame as a pure function of time, `film.js` describes one film, `render.cjs` makes stills and the MP4. For a new film you copy the template and write a new `film.js`. You do not rewrite the engine.
 
+## First run: full setup (required, before any video)
+
+This skill is one part of a kit. The workflow only works with the full
+setup around it: the template engine, `voice_sync.py`, `sfx_mix.py`, the
+Kokoro voice models, faster-whisper, and Playwright. If the user installed
+only this `SKILL.md` (for example from a skill directory), you do not have
+everything yet. Do not start a video, do not improvise replacements, and do
+not claim the skill is ready. Set it up exactly as follows — this is the
+same setup the kit was built and proven with.
+
+**1. Check what is actually present.** In this skill's folder you need:
+`SKILL.md`, `voice_sync.py`, `sfx_mix.py`, `assets/template/` (`engine.js`,
+`film.js`, `index.html`, `render.cjs`, `assets/earth.jpg`,
+`assets/countries.js`), `references/` (`countries.txt`, `recipes.md`,
+`pitfalls.md`), `models/kokoro-v1.0.onnx`, `models/voices-v1.0.bin`, and a
+`voice-env/` Python environment. Check the machine too: `git`, Node 18+,
+Python 3.10+, `ffmpeg`.
+
+**2. If anything is missing, tell the user and ask to install.** Say it
+plainly: "This skill needs the full Map Explainer Agent Kit cloned and set
+up before it can make videos — the voice models, word-timing tool, sound
+mixer and render engine are not inside the SKILL.md alone. I can install
+everything with one command. OK to proceed?" Wait for their yes. If a
+prerequisite (`git`, Node, Python, `ffmpeg`) is missing, name exactly what
+they must install first and stop — never fake the setup.
+
+**3. Install with the one command** (it clones the full repo, installs this
+skill, builds the voice environment, downloads the Kokoro models, installs
+Playwright + Chromium, and runs an end-to-end proof test):
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/Maliot100X/map-explainer-agent-kit/main/install.sh | bash
+```
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/Maliot100X/map-explainer-agent-kit/main/install.ps1 | iex
+```
+
+Equivalent manual steps, if the user prefers no curl pipe:
+`git clone https://github.com/Maliot100X/map-explainer-agent-kit.git`,
+copy `skills/map-explainer/` into the agent's skills folder, create
+`voice-env/` with `python3 -m venv`, install `kokoro-onnx soundfile
+faster-whisper numpy scipy` into it, uninstall `hf-xet` (it breaks Hugging
+Face model downloads on some machines; plain HTTPS fallback is correct),
+download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
+`https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/`
+into `models/`, then `npm i playwright && npx playwright install chromium`
+in the cloned kit folder.
+
+**4. Verify, do not assume.** Confirm each piece with real output:
+the venv imports `kokoro_onnx`, `faster_whisper`, `soundfile`, `scipy`;
+both model files exist in `models/`; Playwright resolves and Chromium
+launches. Then prove the whole chain on a 2–3 sentence test script:
+`voice_sync.py` produces narration whose `sentences.json` "heard" lines
+match the script, `sfx_mix.py` writes a mix of exactly `FILM.duration`,
+and `node render.cjs --stills 1,6,12,20,28` produces `out/sheet.jpg` that
+you actually open and look at. Report the real paths and results. Never
+say "ready" because something merely opens or installs without error.
+
+**5. Only then make the user's video**, following the Workflow below
+exactly: research, script, voice, timings from `words.json`, copy the
+template, write only `film.js`, sound mix, contact sheet check, render,
+verify the MP4. Deliver the video file, a cover image, and title +
+description + hashtags. Never post anything without the user's explicit
+go-ahead for that post.
+
+If setup fails at any step, show the user the real error and the fix you
+applied. Known fixes: Chromium download failure → symlink an existing
+Playwright Chromium to the revision Playwright wants; Whisper model
+download failure → make sure `hf-xet` is uninstalled from `voice-env`;
+`Cannot find module 'playwright'` → run `npm i playwright` in the kit or
+project folder. The repo README has the full troubleshooting list, the
+examples, and the copy-paste agent prompt:
+https://github.com/Maliot100X/map-explainer-agent-kit
+
 ## Workflow
 
 1. **Research.** Collect the facts the story needs: places, dates, numbers, cause and effect. Every number on screen needs a source you can name; put it in a `source` layer. If you cannot find a real number, leave the number out. Never invent a statistic, a date or a quote.
