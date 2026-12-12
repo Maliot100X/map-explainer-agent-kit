@@ -92,7 +92,7 @@ video from a topic you give it.
 git clone https://github.com/Maliot100X/map-explainer-agent-kit.git
 cd map-explainer-agent-kit
 mkdir -p ~/.claude/skills
-cp -R skill/map-explainer ~/.claude/skills/
+cp -R skills/map-explainer ~/.claude/skills/
 
 python3 -m venv ~/.claude/skills/map-explainer/voice-env
 ~/.claude/skills/map-explainer/voice-env/bin/pip install kokoro-onnx soundfile faster-whisper numpy scipy
@@ -211,9 +211,9 @@ window.FILM = {
 sentence · something new every 1–2 seconds, staggered · one meaning per
 colour (warm `#ff5a4a`, cold `#35d6ff`, rain `#2f8dff`, drought `#f2a03a`,
 growth `#39d353`) · keep the caption band and app-UI edges clear.
-Full guide: [`skill/map-explainer/SKILL.md`](skill/map-explainer/SKILL.md),
-recipes in [`references/recipes.md`](skill/map-explainer/references/recipes.md),
-mistakes to avoid in [`references/pitfalls.md`](skill/map-explainer/references/pitfalls.md).
+Full guide: [`skills/map-explainer/SKILL.md`](skills/map-explainer/SKILL.md),
+recipes in [`references/recipes.md`](skills/map-explainer/references/recipes.md),
+mistakes to avoid in [`references/pitfalls.md`](skills/map-explainer/references/pitfalls.md).
 
 </details>
 
@@ -247,7 +247,7 @@ mistakes to avoid in [`references/pitfalls.md`](skill/map-explainer/references/p
 map-explainer-agent-kit/
 ├── install.sh / install.ps1     one-command installers (curl / irm)
 ├── AGENT-PROMPT.md              copy-paste prompt for your AI agent
-├── skill/map-explainer/         the skill, exact files
+├── skills/map-explainer/         the skill, exact files
 │   ├── SKILL.md                 full workflow + rules (read this first)
 │   ├── voice_sync.py            Kokoro narration + faster-whisper timings
 │   ├── sfx_mix.py               automatic situational sound design

@@ -23,7 +23,7 @@ done
 
 # 1. Get the files (clone, or update, or use the folder this script lives in)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || echo "")"
-if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/skill/map-explainer/SKILL.md" ] && [ "$SCRIPT_DIR" != "$INSTALL_DIR" ]; then
+if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/skills/map-explainer/SKILL.md" ] && [ "$SCRIPT_DIR" != "$INSTALL_DIR" ]; then
   SRC="$SCRIPT_DIR"; echo "  using local copy: $SRC"
 elif [ -d "$INSTALL_DIR/.git" ]; then
   say "Updating $INSTALL_DIR"; git -C "$INSTALL_DIR" pull --ff-only; SRC="$INSTALL_DIR"
@@ -34,7 +34,7 @@ fi
 # 2. Install the skill exactly as shipped
 say "Installing skill -> $SKILL_DIR"
 mkdir -p "$SKILL_DIR"
-cp -R "$SRC/skill/map-explainer/." "$SKILL_DIR/"
+cp -R "$SRC/skills/map-explainer/." "$SKILL_DIR/"
 ls "$SKILL_DIR" >/dev/null && echo "  skill files copied"
 
 # 3. Voice environment: Kokoro TTS (kokoro-onnx) + faster-whisper + audio libs

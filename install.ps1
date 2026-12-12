@@ -14,7 +14,7 @@ if (Test-Path "$InstallDir\.git") { git -C $InstallDir pull --ff-only } else { g
 
 Write-Host "`n== Installing skill -> $SkillDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force $SkillDir | Out-Null
-Copy-Item -Recurse -Force "$InstallDir\skill\map-explainer\*" $SkillDir
+Copy-Item -Recurse -Force "$InstallDir\skills\map-explainer\*" $SkillDir
 
 Write-Host "`n== Creating voice environment" -ForegroundColor Cyan
 if (-not (Test-Path "$SkillDir\voice-env\Scripts\python.exe")) { python -m venv "$SkillDir\voice-env" }
