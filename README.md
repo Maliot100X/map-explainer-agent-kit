@@ -46,8 +46,13 @@ with situational sound effects. **No video model. No editor. No stock footage.**
 
 **▶️ Watch them play here: [maliot100x.github.io/map-explainer-agent-kit/watch.html](https://maliot100x.github.io/map-explainer-agent-kit/watch.html)** (or download from the [latest release](https://github.com/Maliot100X/map-explainer-agent-kit/releases/latest)):
 
-<video controls width="360" src="https://github.com/Maliot100X/map-explainer-agent-kit/raw/main/demos/sahara-amazon-map-explainer.mp4"></video>
-<video controls width="360" src="https://github.com/Maliot100X/map-explainer-agent-kit/raw/main/demos/serbia-baric-explosion-map-explainer.mp4"></video>
+**The Sahara Feeds the Amazon**
+
+https://github.com/user-attachments/assets/fae4c5b2-d2ac-4cd8-b09e-2906de1d3460
+
+**Serbia Factory Explosions**
+
+https://github.com/user-attachments/assets/01650fab-55e2-48e0-90e5-405b0bd09e7d
 
 ---
 
