@@ -44,7 +44,7 @@ with situational sound effects. **No video model. No editor. No stock footage.**
 
 <img src="docs/images/serbia-sheet.jpg" alt="Contact sheet from the Serbia explainer" width="860">
 
-**▶️ Watch them right here** (or download from the [latest release](https://github.com/Maliot100X/map-explainer-agent-kit/releases/latest)):
+**▶️ Watch them play here: [maliot100x.github.io/map-explainer-agent-kit/watch.html](https://maliot100x.github.io/map-explainer-agent-kit/watch.html)** (or download from the [latest release](https://github.com/Maliot100X/map-explainer-agent-kit/releases/latest)):
 
 <video controls width="360" src="https://github.com/Maliot100X/map-explainer-agent-kit/raw/main/demos/sahara-amazon-map-explainer.mp4"></video>
 <video controls width="360" src="https://github.com/Maliot100X/map-explainer-agent-kit/raw/main/demos/serbia-baric-explosion-map-explainer.mp4"></video>
