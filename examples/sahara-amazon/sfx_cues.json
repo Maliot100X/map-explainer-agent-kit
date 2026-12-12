@@ -1,0 +1,184 @@
+{
+ "duration": 31.0,
+ "cues": [
+  {
+   "kind": "bloom",
+   "t": 0.5,
+   "pan": 0.0,
+   "src": "country",
+   "name": "Brazil"
+  },
+  {
+   "kind": "pop",
+   "t": 0.8,
+   "pan": -0.12903225806451613,
+   "src": "icon"
+  },
+  {
+   "kind": "tick_pop",
+   "t": 1.2,
+   "pan": -0.06451612903225806,
+   "src": "label"
+  },
+  {
+   "kind": "whomp",
+   "t": 4.3,
+   "weight": 0.8,
+   "src": "title",
+   "text": "Poor soil"
+  },
+  {
+   "kind": "bloom",
+   "t": 5.6,
+   "pan": -0.0967741935483871,
+   "src": "zone",
+   "name": null
+  },
+  {
+   "kind": "pop",
+   "t": 5.8,
+   "pan": -0.25806451612903225,
+   "src": "icon"
+  },
+  {
+   "kind": "pop",
+   "t": 6.2,
+   "pan": 0.12903225806451613,
+   "src": "icon"
+  },
+  {
+   "kind": "whoosh",
+   "t": 10.2,
+   "at_end": true,
+   "dur": 1.7,
+   "pan0": -0.7,
+   "pan1": 0.7,
+   "big": true
+  },
+  {
+   "kind": "bloom",
+   "t": 10.6,
+   "pan": 0.0,
+   "src": "country",
+   "name": "Chad"
+  },
+  {
+   "kind": "ping",
+   "t": 11.4,
+   "pan": 0.08695652173913043,
+   "src": "ring"
+  },
+  {
+   "kind": "tick_pop",
+   "t": 11.8,
+   "pan": 0.08695652173913043,
+   "src": "label"
+  },
+  {
+   "kind": "whomp",
+   "t": 12,
+   "weight": 0.8,
+   "src": "title",
+   "text": "The Sahara"
+  },
+  {
+   "kind": "pop",
+   "t": 12.4,
+   "pan": 0.08695652173913043,
+   "src": "icon"
+  },
+  {
+   "kind": "bloom",
+   "t": 13.9,
+   "pan": -0.5294117647058824,
+   "src": "zone",
+   "name": null
+  },
+  {
+   "kind": "wind",
+   "t": 14,
+   "dur": 3.0,
+   "pan0": -0.058823529411764705,
+   "pan1": -0.85
+  },
+  {
+   "kind": "whoosh",
+   "t": 15.4,
+   "at_end": true,
+   "dur": 1.7,
+   "pan0": 0.7,
+   "pan1": -0.7,
+   "big": true
+  },
+  {
+   "kind": "arrow",
+   "t": 16.2,
+   "dur": 1.15,
+   "pan0": 0.38461538461538464,
+   "pan1": -0.5
+  },
+  {
+   "kind": "tick_pop",
+   "t": 16.5,
+   "pan": -0.07692307692307693,
+   "src": "label"
+  },
+  {
+   "kind": "counter",
+   "t": 18.9,
+   "dur": 1.2,
+   "value": 27.7
+  },
+  {
+   "kind": "bloom",
+   "t": 19.6,
+   "pan": 0.0,
+   "src": "country",
+   "name": "Brazil"
+  },
+  {
+   "kind": "whoosh",
+   "t": 20.6,
+   "at_end": true,
+   "dur": 1.7,
+   "pan0": 0.7,
+   "pan1": -0.7,
+   "big": false
+  },
+  {
+   "kind": "pop",
+   "t": 21,
+   "pan": -0.13793103448275862,
+   "src": "icon"
+  },
+  {
+   "kind": "counter",
+   "t": 24.9,
+   "dur": 1.2,
+   "value": 22000
+  },
+  {
+   "kind": "bloom",
+   "t": 25.8,
+   "pan": -0.10344827586206896,
+   "src": "zone",
+   "name": null
+  },
+  {
+   "kind": "tail",
+   "t": 27.8
+  }
+ ],
+ "counts": {
+  "bloom": 6,
+  "pop": 5,
+  "tick_pop": 3,
+  "whomp": 2,
+  "whoosh": 3,
+  "ping": 1,
+  "wind": 1,
+  "arrow": 1,
+  "counter": 2,
+  "tail": 1
+ }
+}

@@ -34,7 +34,11 @@ everything with one command. OK to proceed?" Wait for their yes. If a
 prerequisite (`git`, Node, Python, `ffmpeg`) is missing, name exactly what
 they must install first and stop — never fake the setup.
 
-**3. Install with the one command** (it clones the full repo, installs this
+**3. Install with the one command.** The full repo must be cloned — it
+contains everything this workflow needs and everything it was proven with:
+the skill, the original files including `map-explainer.zip`, the installer,
+the agent prompt, worked examples with their exact `film.js`, scripts,
+research and captions, and the finished demo videos. (It clones the full repo, installs this
 skill, builds the voice environment, downloads the Kokoro models, installs
 Playwright + Chromium, and runs an end-to-end proof test):
 

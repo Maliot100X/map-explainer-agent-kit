@@ -1,0 +1,31 @@
+window.FILM = {
+  size: [1080, 1920], fps: 30, duration: 12.3,
+  audio: 'voiceover_mixed.mp3',
+  camera: [
+    { t: 0,    lon: 10,  lat: 22, span: 70, rot: -2 },
+    { t: 3.7,  lon: -25, lat: 12, span: 80, rot: 2, hold: 1.2 },
+    { t: 7.1,  lon: -61, lat: -4, span: 45, rot: -2, hold: 1.2 },
+    { t: 12.3, lon: -61, lat: -4, span: 42, rot: -1 },
+  ],
+  layers: [
+    { type: 'zone', lon: 10, lat: 23, rx: 18, ry: 8, color: '#f2a03a', alpha: 0.55, seed: 3, in: 1.3, out: 6.8,
+      to: { at: 3.8, dur: 3.0, lon: -40, lat: 8, rx: 14, ry: 6 } },
+    { type: 'title', text: 'Sahara dust', x: .5, y: .27, glow: '#f2a03a', in: 1.3, out: 3.5 },
+    { type: 'label', text: 'SAHARA', lon: 10, lat: 23, in: 1.8, out: 3.6 },
+    { type: 'wind', from: [5, 20], dest: [-55, 2], bend: 0.25, spread: 8, count: 90, color: '#ffd9a0', in: 4.4, out: 7.0 },
+    { type: 'arrow', from: [-5, 18], dest: [-55, 0], bend: 0.2, color: '#f2a03a', width: 10, dur: 1.4, in: 5.2, out: 7.2 },
+    { type: 'title', text: 'Across the Atlantic', x: .5, y: .27, glow: '#35d6ff', in: 5.4, out: 6.9 },
+    { type: 'zone', lon: -61, lat: -4, rx: 12, ry: 7, color: '#39d353', alpha: 0.5, seed: 5, in: 7.6, out: 12.0 },
+    { type: 'country', name: 'Brazil', color: '#39d353', alpha: 0.45, in: 8.2, out: 12.0 },
+    { type: 'icon', emoji: '🌧️', lon: -66, lat: 3, size: 140, in: 8.6, out: 11.8 },
+    { type: 'ring', lon: -61, lat: -4, r: 9, in: 9.2, out: 11.8 },
+    { type: 'pulse', lon: -61, lat: -4, r: 10, color: '#39d353', in: 9.6, out: 11.8 },
+    { type: 'title', text: 'Feeds the Amazon', x: .5, y: .27, glow: '#39d353', in: 9.4, out: 11.9 },
+    { type: 'source', text: 'Test film only — setup check, not a publishable fact film', in: 0.2, out: 12.2 },
+  ],
+  captions: [
+    [0.0, 3.38, 'Just imagine the Sahara sending food across the ocean.'],
+    [3.78, 6.58, 'Every year, dust from Africa crosses the Atlantic.'],
+    [7.14, 10.02, 'It lands in the Amazon and feeds the rainforest.'],
+  ],
+};

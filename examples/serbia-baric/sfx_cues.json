@@ -1,0 +1,256 @@
+{
+ "duration": 56.0,
+ "cues": [
+  {
+   "kind": "boom",
+   "t": 0,
+   "weight": 1.0,
+   "src": "grade"
+  },
+  {
+   "kind": "bloom",
+   "t": 0.8,
+   "pan": 0.0,
+   "src": "country",
+   "name": "Serbia"
+  },
+  {
+   "kind": "boom",
+   "t": 0.9,
+   "weight": 0.8,
+   "src": "title",
+   "text": "3:30 AM"
+  },
+  {
+   "kind": "tick_pop",
+   "t": 1.5,
+   "pan": 0.15263157894736834,
+   "src": "label"
+  },
+  {
+   "kind": "tick_pop",
+   "t": 2.96,
+   "pan": 0.07684210526315793,
+   "src": "label"
+  },
+  {
+   "kind": "boom",
+   "t": 4.06,
+   "weight": 1.0,
+   "src": "pulse"
+  },
+  {
+   "kind": "whoosh",
+   "t": 6.2,
+   "at_end": true,
+   "dur": 1.5999999999999999,
+   "pan0": -0.7,
+   "pan1": 0.7,
+   "big": true
+  },
+  {
+   "kind": "ping",
+   "t": 6.72,
+   "pan": -0.017499999999999627,
+   "src": "ring"
+  },
+  {
+   "kind": "boom",
+   "t": 8.54,
+   "weight": 0.8,
+   "src": "title",
+   "text": "Prva Iskra"
+  },
+  {
+   "kind": "pop",
+   "t": 9.8,
+   "pan": -0.017499999999999627,
+   "src": "icon"
+  },
+  {
+   "kind": "tick_pop",
+   "t": 10.58,
+   "pan": -0.017499999999999627,
+   "src": "label"
+  },
+  {
+   "kind": "whoosh",
+   "t": 13,
+   "at_end": true,
+   "dur": 1.4,
+   "pan0": 0.7,
+   "pan1": -0.7,
+   "big": false
+  },
+  {
+   "kind": "bloom",
+   "t": 13.42,
+   "pan": -0.006666666666666525,
+   "src": "zone",
+   "name": null
+  },
+  {
+   "kind": "pop",
+   "t": 13.42,
+   "pan": -0.006666666666666525,
+   "src": "icon"
+  },
+  {
+   "kind": "pop",
+   "t": 17.96,
+   "pan": 0.05000000000000012,
+   "src": "icon"
+  },
+  {
+   "kind": "boom",
+   "t": 17.96,
+   "weight": 0.8,
+   "src": "title",
+   "text": "Chain reaction"
+  },
+  {
+   "kind": "counter",
+   "t": 21.36,
+   "dur": 1.2,
+   "value": 2.8
+  },
+  {
+   "kind": "bloom",
+   "t": 23.4,
+   "pan": -0.013846153846153824,
+   "src": "zone",
+   "name": null
+  },
+  {
+   "kind": "pop",
+   "t": 23.4,
+   "pan": -0.07692307692307693,
+   "src": "icon"
+  },
+  {
+   "kind": "counter",
+   "t": 27.7,
+   "dur": 1,
+   "value": 11
+  },
+  {
+   "kind": "pop",
+   "t": 30.18,
+   "pan": 0.05600000000000023,
+   "src": "icon"
+  },
+  {
+   "kind": "counter",
+   "t": 31.52,
+   "dur": 1.8,
+   "value": 1772
+  },
+  {
+   "kind": "whoosh",
+   "t": 35.6,
+   "at_end": true,
+   "dur": 1.4,
+   "pan0": -0.7,
+   "pan1": 0.7,
+   "big": false
+  },
+  {
+   "kind": "whomp",
+   "t": 36.18,
+   "weight": 0.8,
+   "src": "title",
+   "text": "Evacuation"
+  },
+  {
+   "kind": "pop",
+   "t": 36.5,
+   "pan": -0.02714285714285682,
+   "src": "icon"
+  },
+  {
+   "kind": "ping",
+   "t": 36.9,
+   "pan": -0.02714285714285682,
+   "src": "ring"
+  },
+  {
+   "kind": "counter",
+   "t": 38.64,
+   "dur": 1.4,
+   "value": 6000
+  },
+  {
+   "kind": "whoosh",
+   "t": 42,
+   "at_end": true,
+   "dur": 1.5999999999999999,
+   "pan0": -0.7,
+   "pan1": 0.7,
+   "big": false
+  },
+  {
+   "kind": "bloom",
+   "t": 42.6,
+   "pan": 0.0,
+   "src": "country",
+   "name": "Serbia"
+  },
+  {
+   "kind": "pop",
+   "t": 43.22,
+   "pan": 0.0705882352941174,
+   "src": "icon"
+  },
+  {
+   "kind": "whomp",
+   "t": 44.02,
+   "weight": 0.8,
+   "src": "title",
+   "text": "Cause unknown"
+  },
+  {
+   "kind": "boom",
+   "t": 46.94,
+   "weight": 0.8,
+   "src": "title",
+   "text": "Sabotage not ruled out"
+  },
+  {
+   "kind": "whoosh",
+   "t": 49.2,
+   "at_end": true,
+   "dur": 1.5999999999999999,
+   "pan0": 0.7,
+   "pan1": -0.7,
+   "big": false
+  },
+  {
+   "kind": "boom",
+   "t": 49.2,
+   "weight": 1.0,
+   "src": "grade"
+  },
+  {
+   "kind": "whomp",
+   "t": 52.7,
+   "weight": 0.8,
+   "src": "title",
+   "text": "3 days of mourning"
+  },
+  {
+   "kind": "tail",
+   "t": 52.8
+  }
+ ],
+ "counts": {
+  "boom": 7,
+  "bloom": 4,
+  "tick_pop": 3,
+  "whoosh": 5,
+  "ping": 2,
+  "pop": 7,
+  "counter": 4,
+  "whomp": 3,
+  "tail": 1
+ }
+}

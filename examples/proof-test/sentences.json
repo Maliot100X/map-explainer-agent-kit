@@ -1,0 +1,64 @@
+{
+ "duration": 10.807,
+ "sentences": [
+  {
+   "i": 0,
+   "text": "Just imagine the Sahara sending food across the ocean.",
+   "start": 0.15,
+   "end": 3.453,
+   "words": [
+    "Just",
+    "imagine",
+    "the",
+    "Sahara",
+    "sending",
+    "food",
+    "across",
+    "the",
+    "ocean."
+   ],
+   "heard": "Just imagine the Sahara sending food across the ocean.",
+   "first_word": 0.0,
+   "last_word": 3.38
+  },
+  {
+   "i": 1,
+   "text": "Every year, dust from Africa crosses the Atlantic.",
+   "start": 3.733,
+   "end": 6.813,
+   "words": [
+    "Every",
+    "year,",
+    "dust",
+    "from",
+    "Africa",
+    "crosses",
+    "the",
+    "Atlantic."
+   ],
+   "heard": "Every year, dust from Africa crosses the Atlantic.",
+   "first_word": 3.78,
+   "last_word": 6.58
+  },
+  {
+   "i": 2,
+   "text": "It lands in the Amazon and feeds the rainforest.",
+   "start": 7.093,
+   "end": 10.207,
+   "words": [
+    "It",
+    "lands",
+    "in",
+    "the",
+    "Amazon",
+    "and",
+    "feeds",
+    "the",
+    "rainforest."
+   ],
+   "heard": "It lands in the Amazon and feeds the rainforest.",
+   "first_word": 7.14,
+   "last_word": 10.02
+  }
+ ]
+}
