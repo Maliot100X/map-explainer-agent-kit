@@ -71,6 +71,10 @@ REPO: https://github.com/Maliot100X/map-explainer-agent-kit
      at 20+ unless the story is one small place, then go closer and say so.
 ````
 
+## After the video is finished
+
+Ask the user: "Do you want to add the mini Muse talking background character into the original video?" Only add him on a yes — code and compositing guide in `characters/mini-Muse/`.
+
 ## After your agent finishes
 
 Ask it for the next topic the same way. Two finished examples with their

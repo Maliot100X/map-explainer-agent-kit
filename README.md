@@ -55,6 +55,14 @@ the kit work for the next agent.
 <a href="examples/sahara-amazon/film.js">film.js</a> · <a href="examples/sahara-amazon/script.txt">script</a> · <a href="demos/sahara-amazon-map-explainer.mp4">MP4</a>
 </td>
 <td align="center" width="50%">
+<a href="demos/promo-map-explainer-kit.mp4"><img src="docs/images/promo-cover.jpg" width="300" alt="Stop Paying for Free Video Tools — promo"></a>
+<br><b>▶️ Stop Paying for "Free" Video Tools</b><br>
+61s · the kit's own promo story, made with this exact setup<br>
+<a href="examples/promo-kit/film.js">film.js</a> · <a href="examples/promo-kit/script.txt">script</a> · <a href="examples/promo-kit/captions.txt">captions</a> · <a href="demos/promo-map-explainer-kit.mp4">MP4</a> · <a href="demos/promo-original-map-tool.mp4">original map-tool render</a>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
 <a href="demos/serbia-baric-explosion-map-explainer.mp4"><img src="docs/images/serbia-baric-cover.jpg" width="300" alt="Serbia factory explosions"></a>
 <br><b>▶️ Serbia Factory Explosions</b><br>
 56s · breaking-news explainer, researched same day<br>
@@ -66,6 +74,10 @@ the kit work for the next agent.
 <img src="docs/images/serbia-sheet.jpg" alt="Contact sheet from the Serbia explainer" width="860">
 
 **▶️ Watch them play here: [maliot100x.github.io/map-explainer-agent-kit/watch.html](https://maliot100x.github.io/map-explainer-agent-kit/watch.html)** (or download from the [latest release](https://github.com/Maliot100X/map-explainer-agent-kit/releases/latest)):
+
+**Stop Paying for "Free" Video Tools — promo**
+
+https://github.com/user-attachments/assets/a116b590-6998-4653-b366-5041fb837136
 
 **The Sahara Feeds the Amazon**
 
@@ -271,6 +283,10 @@ mistakes to avoid in [`references/pitfalls.md`](skills/map-explainer/references/
 </details>
 
 ---
+
+## 🧱 Optional: mini Muse talking character
+
+After the video is finished with the exact Map Explainer tool, the agent **must ask**: *"Do you want to add the mini Muse talking background character into the original video?"* — and only add him on a yes. He builds from cubes, hops at scene changes, mouth synced to narration, waves on the CTA. Code + compositing guide: [`characters/mini-Muse/`](characters/mini-Muse/).
 
 ## 📦 What's in this repo
 

@@ -246,6 +246,10 @@ The map is NASA's Blue Marble (public domain), colour graded. Country shapes are
 
 Kokoro-82M weights are Apache-2.0 (hexgrad/kokoro), kokoro-onnx is MIT, faster-whisper is MIT. All sound effects are synthesized by `sfx_mix.py`.
 
+## Optional mini Muse character (ask first)
+
+After the video is finished with this exact tool, ask the user: "Do you want to add the mini Muse talking background character into the original video?" Only on a yes, composite him from `characters/mini-Muse/` in the kit repo (builds from cubes, hops scenes, mouth synced to narration loudness, waves on CTA). Never bake him into the original render.
+
 ## Report errors you spot
 
 Website: https://map-explainer-agent-kit.vercel.app
