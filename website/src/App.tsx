@@ -536,14 +536,24 @@ function Agent() {
   const ask = async (q: string) => {
     const question = q.trim(); if (!question || talking) return
     setInput('')
-    const history = msgs.slice(-8).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }))
+    // Real conversation history only — the opening greeting is UI, not a turn.
+    const history = msgs.slice(1).slice(-10).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }))
     setMsgs(m => [...m, { role: 'user', text: question }])
     setTalking(true)
-    let full = answerQuestion(question)
+    let full = ''
     try {
       const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, history }) })
-      if (r.ok) { const d = await r.json(); if (d.text) full = d.text }
-    } catch { /* KB fallback stands */ }
+      const d = await r.json().catch(() => ({}))
+      if (r.ok && d.text) full = d.text
+      else if (r.status === 501 && d.fallback === 'kb') {
+        // Brain key not in Vercel env yet — grounded KB, labelled honestly.
+        full = answerQuestion(question) + '\n\n— Answered from the built-in guides: the live DeepSeek brain key (TOKENHARBOR_API_KEY) is not set in Vercel env yet.'
+      } else {
+        full = `Brain error ${r.status}: ${d.detail || d.error || 'unknown error'}. Deepgram voice is separate and unaffected — try again, or report this exact error in the Discussion tab.`
+      }
+    } catch (e) {
+      full = `Brain unreachable: ${e instanceof Error ? e.message : String(e)}. Try again, or report this exact error in the Discussion tab.`
+    }
     setMsgs(m => [...m, { role: 'bot', text: full }])
     const spoke = await getVoice().speakText(full.replace(/[#*`]/g, '').slice(0, 600))
     if (!spoke) setTimeout(() => setTalking(false), Math.min(6000, 1200 + full.length * 18))
