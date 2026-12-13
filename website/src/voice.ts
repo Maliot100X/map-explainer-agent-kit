@@ -61,7 +61,7 @@ export class VoiceCall {
       this.playAt = this.ctx.currentTime
       this.analyserLoop()
 
-      const ws = new WebSocket('wss://agent.deepgram.com/v1/agent/converse', [access_token])
+      const ws = new WebSocket('wss://agent.deepgram.com/v1/agent/converse', ['bearer', access_token])
       ws.binaryType = 'arraybuffer'
       this.ws = ws
       ws.onmessage = (e) => this.onMessage(e)
