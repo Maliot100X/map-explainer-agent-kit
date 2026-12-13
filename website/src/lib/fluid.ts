@@ -108,7 +108,7 @@ function generateColor(): RGB {
   // amplitude is what the pan has to work with). Still a dark glow
   // (brightest amber ≈ 83/59/22 over near-black #0d0a08), so
   // legibility is unchanged.
-  const s = 0.62 * (0.8 + Math.random() * 0.4)
+  const s = 0.55 * (0.8 + Math.random() * 0.4)
   return { r: (r / 255) * s, g: (g / 255) * s, b: (b / 255) * s }
 }
 

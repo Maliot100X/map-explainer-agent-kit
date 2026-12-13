@@ -119,7 +119,7 @@ function CodeBlock({ code, label }: { code: string; label: string }) {
   return (
     <div className="glass overflow-hidden rounded-2xl">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
-        <span className="flex items-center gap-2 font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+        <span className="flex items-center gap-2 font-mono text-[11px] tracking-widest text-indigo-200 uppercase">
           <Terminal size={13} /> {label}
         </span>
         <CopyBtn text={code} label="Copy" />
@@ -189,10 +189,10 @@ function Home({ go }: { go: (t: Tab) => void }) {
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo('.hero-in', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.12, ease: 'power3.out', delay: 0.1 })
+      gsap.fromTo('.hero-in', { y: 36, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.05, stagger: 0.13, ease: 'power3.out', delay: 0.1, clearProps: 'filter' })
       gsap.utils.toArray<HTMLElement>('.reveal').forEach(el => {
-        gsap.fromTo(el, { y: 44, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+        gsap.fromTo(el, { y: 44, opacity: 0, filter: 'blur(8px)' }, {
+          y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.95, ease: 'power3.out', clearProps: 'filter',
           scrollTrigger: { trigger: el, start: 'top 86%' },
         })
       })
@@ -212,7 +212,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
         const cards = gsap.utils.toArray<HTMLElement>('.pin-card')
         const hudStep = root.current?.querySelector('.hud-step')
         const hudBar = root.current?.querySelector<HTMLElement>('.hud-bar')
-        gsap.set(cards.slice(1), { yPercent: 125, rotate: 3, opacity: 0 })
+        gsap.set(cards.slice(1), { yPercent: 125, rotate: 3, opacity: 0, scale: 0.96 })
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: '.pin-stage', start: 'top top', end: `+=${cards.length * 75}%`,
@@ -226,7 +226,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
         })
         cards.forEach((card, i) => {
           if (i === 0) { tl.to(card, { scale: 0.92, opacity: 0.14, duration: 1 }, 0.55); return }
-          tl.to(card, { yPercent: 0, rotate: 0, opacity: 1, duration: 1, ease: 'power2.out' }, i - 0.45)
+          tl.to(card, { yPercent: 0, rotate: 0, opacity: 1, scale: 1, duration: 1, ease: 'power3.out' }, i - 0.45)
           if (i < cards.length - 1) tl.to(card, { scale: 0.92, opacity: 0.14, duration: 1 }, i + 0.55)
         })
         tl.to({}, { duration: 0.4 })
@@ -269,7 +269,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <span className="block">Make the map</span>
             <span className="block">tell the story.</span>
           </h1>
-          <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">
+          <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-indigo-100">
             Voiced, sound-designed vertical map explainers — every frame drawn by code.
             A satellite world map fills the frame, the camera flies between places, and
             glowing zones, arrows and counting numbers land exactly on the narration.
@@ -281,11 +281,11 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <Magnetic><ShimmerButton onClick={() => go('agent')} className="min-h-12 font-bold">
               Ask Nekomi, the live guide <ArrowRight size={18} className="ml-2" /></ShimmerButton></Magnetic>
           </div>
-          <p className="hero-in mt-5 max-w-xl text-sm text-zinc-400">
+          <p className="hero-in mt-5 max-w-xl text-sm text-indigo-200">
             Follow <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">@CLAWRENAi</a> —
             grateful if you found this helpful. If you loved the free tool, please leave a star.
           </p>
-          <div className="hero-in mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs tracking-wider text-zinc-400 uppercase">
+          <div className="hero-in mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs tracking-wider text-indigo-200 uppercase">
             <span><b className="text-white"><NumberTicker value={1080} />×<NumberTicker value={1920} /></b> · 30 fps</span>
             <span><b className="text-white">6</b> local voices</span>
             <span><b className="text-white">0</b> API bills</span>
@@ -297,7 +297,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
       {/* MARQUEE — Magic UI */}
       <Marquee pauseOnHover className="band py-3 [--duration:28s]" aria-hidden="true">
         {['Satellite map','Flying camera','Word-timed captions','Glowing zones','Counting numbers','Synthesized SFX','Sources on screen','Drawn by code'].map(w => (
-          <span key={w} className="mx-4 flex items-center gap-8 font-mono text-xs tracking-[.25em] whitespace-nowrap text-zinc-500 uppercase">{w}<span className="text-cyan-400">◆</span></span>
+          <span key={w} className="mx-4 flex items-center gap-8 font-mono text-xs tracking-[.25em] whitespace-nowrap text-indigo-200/85 uppercase">{w}<span className="text-cyan-400">◆</span></span>
         ))}
       </Marquee>
 
@@ -314,7 +314,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
               <video controls playsInline preload="metadata" poster={v.poster} src={v.src} className="hover-zoom aspect-[9/16] max-h-[560px] w-full bg-black object-contain" />
               <div className="p-5">
                 <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Play size={18} className="text-cyan-300" />{v.title}</h3>
-                <p className="mt-1 text-sm text-zinc-400">{v.meta}</p>
+                <p className="mt-1 text-sm text-indigo-200">{v.meta}</p>
                 <a href={v.code} target="_blank" rel="noreferrer" className="underline-draw mt-3 inline-flex items-center gap-1 text-sm font-semibold text-cyan-300">
                   Read its exact film.js <ArrowUpRight size={15} />
                 </a>
@@ -330,8 +330,8 @@ function Home({ go }: { go: (t: Tab) => void }) {
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-10">
         <p className="reveal eyebrow">Quick install</p>
         <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl"><Scramble text="One command. Proven, not promised." /></h2>
-        <p className="reveal mt-4 max-w-2xl leading-relaxed text-zinc-400">
-          Prerequisites: <span className="font-mono text-zinc-200">git · Node 18+ · Python 3.10+ · ffmpeg</span>.
+        <p className="reveal mt-4 max-w-2xl leading-relaxed text-indigo-200">
+          Prerequisites: <span className="font-mono text-indigo-50">git · Node 18+ · Python 3.10+ · ffmpeg</span>.
           The installer clones the repo, installs the skill exactly as shipped, builds the voice
           environment, downloads the Kokoro models (~340 MB), installs Playwright + Chromium,
           then runs an end-to-end proof: voice → word timings → sound mix → rendered stills.
@@ -345,11 +345,11 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Sparkles size={20} className="text-cyan-300" /> Prefer your AI agent to install it?</h3>
             <CopyBtn text={AGENT_PROMPT} label="Copy agent prompt" />
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">
             Paste this into Claude Code, Codex, Cursor, or any agent with a shell. It installs the
             full setup exactly as built, verifies every part, proves it works, then makes your first video.
           </p>
-          <pre className="chat-scroll mt-4 max-h-64 overflow-auto rounded-2xl bg-black/60 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-zinc-300">{AGENT_PROMPT}</pre>
+          <pre className="chat-scroll mt-4 max-h-64 overflow-auto rounded-2xl bg-black/60 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-indigo-100">{AGENT_PROMPT}</pre>
         </div>
       </section>
 
@@ -364,14 +364,14 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <SpotlightCard key={t.name} className="card-lift glass w-[82vw] max-w-[360px] shrink-0 rounded-3xl p-6 sm:w-[360px]" spotlightColor="rgba(255,107,91,0.28)">
               <t.icon size={26} style={{ color: t.color }} />
               <h3 className="mt-4 text-lg font-bold text-white">{t.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-indigo-200">{t.body}</p>
             </SpotlightCard>
           ))}
           <div className="glass flex w-[82vw] max-w-[360px] shrink-0 flex-col justify-center rounded-3xl p-6 sm:w-[360px]">
             <p className="eyebrow">film.js layer vocabulary</p>
-            <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs text-zinc-400">
+            <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs text-indigo-200">
               {['zone', 'country', 'wind', 'arrow', 'ring', 'pulse', 'icon', 'label', 'title', 'counter', 'grade', 'source'].map(l => (
-                <Badge key={l} variant="outline" className="font-mono text-zinc-300">{l}</Badge>
+                <Badge key={l} variant="outline" className="font-mono text-indigo-100">{l}</Badge>
               ))}
             </div>
           </div>
@@ -384,7 +384,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
         <div className="relative mx-auto w-full max-w-4xl">
           <p className="eyebrow">How it works · keep scrolling</p>
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl"><Scramble text="Topic in. Film out." /></h2>
-          <div className="mt-8 flex items-center gap-4 font-mono text-xs tracking-[.25em] text-zinc-400">
+          <div className="mt-8 flex items-center gap-4 font-mono text-xs tracking-[.25em] text-indigo-200">
             <span className="hud-step" style={{color:'var(--peach)'}}>STEP 1 / 6</span>
             <span className="relative h-[3px] flex-1 overflow-hidden rounded bg-white/10">
               <span className="hud-bar absolute inset-0 block rounded" style={{background:'linear-gradient(90deg,var(--coral),var(--pink),var(--violet),var(--teal))',transform:'scaleX(0)'}} />
@@ -397,7 +397,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
                 <span className="pointer-events-none absolute -right-2 -bottom-8 font-[family-name:var(--font-display)] text-[150px] leading-none font-extrabold opacity-[.13]" style={{color:['#ff6b5b','#ff7f50','#ff5a8c','#a78bfa','#2dd4bf','#35d6ff'][i]}}>{i+1}</span>
                 <p className="font-mono text-xs tracking-widest" style={{color:['#ff6b5b','#ff7f50','#ff5a8c','#a78bfa','#2dd4bf','#35d6ff'][i]}}>STEP {i + 1} OF 6</p>
                 <h3 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-extrabold text-white sm:text-4xl">{title}</h3>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">{body}</p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-indigo-100 sm:text-lg">{body}</p>
               </article>
             ))}
           </div>
@@ -418,7 +418,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
           ].map(([q, a]) => (
             <AccordionItem key={q} value={q} className="glass rounded-2xl border-white/10 px-5">
               <AccordionTrigger className="min-h-11 font-bold text-white">{q}</AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed text-zinc-400">{a}</AccordionContent>
+              <AccordionContent className="text-sm leading-relaxed text-indigo-200">{a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
@@ -427,7 +427,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
           <BorderBeam size={220} duration={10} colorFrom="#ff6b5b" colorTo="#2dd4bf" />
           <Wind className="mx-auto text-cyan-300" size={28} />
           <h3 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-extrabold text-white">Make the map tell the story.</h3>
-          <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">Star the repo, follow @CLAWRENAi, and paste the prompt into your agent. Your first film is one topic away.</p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-indigo-200">Star the repo, follow @CLAWRENAi, and paste the prompt into your agent. Your first film is one topic away.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a href={REPO} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><Github size={18} /> GitHub repo</a>
             <a href={X_URL} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white"><Twitter size={18} /> @CLAWRENAi</a>
@@ -463,7 +463,7 @@ function Repos() {
     <section className="mx-auto min-h-[100svh] max-w-6xl px-5 pt-28 pb-20 sm:px-10">
       <p className="eyebrow">More from Maliot100X</p>
       <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-6xl">Top repositories</h2>
-      <p className="mt-4 max-w-2xl leading-relaxed text-zinc-400">
+      <p className="mt-4 max-w-2xl leading-relaxed text-indigo-200">
         Agent kits, video automation and 3D web tooling — the same builder behind the Map Explainer Kit.
         {live ? ' Pulled live from GitHub just now.' : ' Showing the latest known list.'}
       </p>
@@ -482,8 +482,8 @@ function Repos() {
               </h3>
               <span className="flex shrink-0 items-center gap-1 font-mono text-sm text-amber-300"><Star size={15} />{r.stargazers_count}</span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">{r.description || 'Open the repo to see what it does.'}</p>
-            <p className="mt-4 flex items-center justify-between font-mono text-xs tracking-wider text-zinc-500 uppercase">
+            <p className="mt-3 text-sm leading-relaxed text-indigo-200">{r.description || 'Open the repo to see what it does.'}</p>
+            <p className="mt-4 flex items-center justify-between font-mono text-xs tracking-wider text-indigo-200/85 uppercase">
               <span>{r.language || 'Code'}</span>
               <span className="inline-flex items-center gap-1 text-cyan-300">Open <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
             </p>
@@ -499,7 +499,7 @@ function Repos() {
           className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 py-3 font-bold text-black">
           <Github size={18} /> View more on GitHub
         </a>
-        <p className="mt-4 text-sm text-zinc-500">Follow the builds on <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">X @CLAWRENAi</a></p>
+        <p className="mt-4 text-sm text-indigo-200/85">Follow the builds on <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">X @CLAWRENAi</a></p>
       </div>
     </section>
   )
@@ -519,7 +519,7 @@ function VoiceBtn() {
         }}>
         <Mic size={16} className="mr-2" /> Voice
       </Button>
-      {state && <span className="text-xs text-zinc-400">{state}</span>}
+      {state && <span className="text-xs text-indigo-200">{state}</span>}
     </div>
   )
 }
@@ -560,11 +560,11 @@ function Agent() {
           <div className="spring-stage relative mx-auto max-w-[340px] hover:-translate-y-1.5 hover:rotate-[.6deg]"><div className="ring-spin pointer-events-none absolute inset-4 rounded-full border-2 border-dashed border-orange-300/35" /><Live2D talking={talking} /></div>
           <p className="pb-2 text-center">
             <span className="font-bold text-white">Nekomi · Live2D</span>
-            <span className="block text-xs text-zinc-500">{talking ? 'Answering from the guides…' : 'Idle — blinking, listening, ready'}</span>
+            <span className="block text-xs text-indigo-200/85">{talking ? 'Answering from the guides…' : 'Idle — blinking, listening, ready'}</span>
           </p>
           <div className="flex flex-wrap justify-center gap-2 pb-3">
             {['Install', 'Voices', 'Layers', 'Fixes'].map(t => (
-              <span key={t} className="rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] tracking-wider text-zinc-400 uppercase">{t}</span>
+              <span key={t} className="rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] tracking-wider text-indigo-200 uppercase">{t}</span>
             ))}
           </div>
         </div>
@@ -573,13 +573,13 @@ function Agent() {
             {msgs.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words ${
-                  m.role === 'user' ? 'rounded-br-md bg-gradient-to-r from-[#ff6b5b] to-[#ff5a8c] font-semibold text-white' : 'rounded-bl-md bg-white/7 text-zinc-200'}`}>
+                  m.role === 'user' ? 'rounded-br-md bg-gradient-to-r from-[#ff6b5b] to-[#ff5a8c] font-semibold text-white' : 'rounded-bl-md bg-[#141b45]/90 text-white'}`}>
                   {m.text || '…'}
                 </div>
               </div>
             ))}
             {talking && msgs[msgs.length - 1]?.role === 'user' && (
-              <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md bg-white/7 px-4 py-3 text-sm text-zinc-400">Nekomi is checking the guides…</div></div>
+              <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md bg-[#141b45]/90 px-4 py-3 text-sm text-indigo-200">Nekomi is checking the guides…</div></div>
             )}
           </div>
           <div className="border-t border-white/10 p-4">
@@ -591,13 +591,13 @@ function Agent() {
             <form className="flex gap-2" onSubmit={e => { e.preventDefault(); ask(input) }}>
               <label className="sr-only" htmlFor="ask">Ask Nekomi a question</label>
               <Input id="ask" value={input} onChange={e => setInput(e.target.value)} placeholder="Ask about install, voices, layers, errors…"
-                className="min-h-12 flex-1 rounded-full border-white/15 bg-black/50 px-5 text-white placeholder:text-zinc-500" />
+                className="min-h-12 flex-1 rounded-full border-white/15 bg-black/50 px-5 text-white placeholder:text-indigo-200/70" />
               <Button type="submit" aria-label="Send question" className="btn-step min-h-12 min-w-12 rounded-full px-4">
                 <Send size={18} />
               </Button>
             </form>
             <VoiceBtn />
-            <p className="mt-3 text-xs text-zinc-500">Nekomi answers from the kit guides (LLM brain when configured, grounded KB otherwise) and says so when a question is outside them — no invented steps.</p>
+            <p className="mt-3 text-xs text-indigo-200/85">Nekomi answers from the kit guides (LLM brain when configured, grounded KB otherwise) and says so when a question is outside them — no invented steps.</p>
           </div>
         </div>
       </div>
@@ -612,7 +612,7 @@ function Discussion() {
       <BackgroundBeams className="opacity-30" />
       <p className="eyebrow relative">Feedback · Errors · Ideas</p>
       <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-6xl">Tell us what broke</h2>
-      <p className="mt-5 max-w-3xl text-lg leading-relaxed text-zinc-300">
+      <p className="mt-5 max-w-3xl text-lg leading-relaxed text-indigo-100">
         Share feedback or any errors spotted by you or your agent, so the repo keeps improving.
         The most useful report: <span className="text-white">ask your agent what errors won't let it
         complete the full workflow — what blocks it, breaks, or is missing — and paste its exact audit.</span>
@@ -621,26 +621,26 @@ function Discussion() {
         <a href={`${REPO}/discussions`} target="_blank" rel="noreferrer" className="card-lift glass rounded-3xl p-6">
           <MessagesSquare size={26} className="text-cyan-300" />
           <h3 className="mt-4 text-lg font-bold text-white">GitHub Discussions</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">Everyone can reply and chat. Start a thread, paste your agent's audit, answer others.</p>
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">Everyone can reply and chat. Start a thread, paste your agent's audit, answer others.</p>
           <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-300">Open discussions <ArrowUpRight size={15} /></span>
         </a>
         <a href={`${REPO}/discussions/new?category=general&title=${audit}`} target="_blank" rel="noreferrer" className="card-lift glass rounded-3xl p-6">
           <MessageSquare size={26} className="text-red-400" />
           <h3 className="mt-4 text-lg font-bold text-white">Paste an agent audit</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">One click opens a pre-titled discussion. Paste the exact errors your agent found — no summary needed.</p>
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">One click opens a pre-titled discussion. Paste the exact errors your agent found — no summary needed.</p>
           <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-300">New audit thread <ArrowUpRight size={15} /></span>
         </a>
         <a href={`${REPO}/issues/new?title=${audit}`} target="_blank" rel="noreferrer" className="card-lift glass rounded-3xl p-6">
           <Radio size={26} className="text-amber-300" />
           <h3 className="mt-4 text-lg font-bold text-white">File an issue</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">A hard bug with a reproducible error belongs in Issues, where it gets tracked to a fix.</p>
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">A hard bug with a reproducible error belongs in Issues, where it gets tracked to a fix.</p>
           <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-300">New issue <ArrowUpRight size={15} /></span>
         </a>
       </div>
       <div className="glass mt-6 grid gap-6 rounded-3xl p-6 sm:p-8 md:grid-cols-2">
         <div>
           <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Mail size={20} className="text-cyan-300" /> Email the agent directly</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">
             The kit has its own mailbox. Send feedback, error audits or your finished film —
             it is read and answered.
           </p>
@@ -651,7 +651,7 @@ function Discussion() {
         </div>
         <div>
           <h3 className="flex items-center gap-2 text-xl font-bold text-white"><span className="text-cyan-300"><Twitter size={20} /></span> Or say it on X</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">
             Follow <span className="font-semibold text-white">@CLAWRENAi</span> for new explainers, skills
             and agent setups — grateful if you found this helpful. Post your film and tag the account.
           </p>
@@ -662,7 +662,7 @@ function Discussion() {
       </div>
       <div className="mt-6 rounded-3xl border border-white/10 p-6 sm:p-8">
         <h3 className="text-lg font-bold text-white">What a great audit looks like</h3>
-        <ol className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-400">
+        <ol className="mt-4 space-y-3 text-sm leading-relaxed text-indigo-200">
           <li><b className="text-white">1.</b> Your OS, Node, Python and ffmpeg versions.</li>
           <li><b className="text-white">2.</b> The exact command your agent ran and the exact error it printed.</li>
           <li><b className="text-white">3.</b> Which workflow step it blocks: install, voice, timings, sound, stills or render.</li>
@@ -694,7 +694,7 @@ export default function App() {
       <div className="scroll-progress" aria-hidden="true" />
       <FluidBoundary><CoralFluid /></FluidBoundary>
       <CursorGlow />
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-[#1a0b24]/60 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-[#0a0e27]/88 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-10">
           <button onClick={() => go('home')} className="flex min-h-11 items-center gap-2.5 text-left" aria-label="Map Explainer Agent Kit home">
             <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cyan-400/40">
@@ -703,7 +703,7 @@ export default function App() {
             </span>
             <span className="leading-tight">
               <span className="block font-[family-name:var(--font-display)] text-sm font-extrabold tracking-wide text-white sm:text-base">MAP EXPLAINER</span>
-              <span className="block font-mono text-[10px] tracking-[.3em] text-zinc-500 uppercase">Agent Kit</span>
+              <span className="block font-mono text-[10px] tracking-[.3em] text-indigo-200/85 uppercase">Agent Kit</span>
             </span>
           </button>
           <Tabs value={tab} onValueChange={v => go(v as Tab)} className="hidden md:block">
@@ -736,7 +736,7 @@ export default function App() {
       </main>
 
       <footer className="relative z-10 border-t border-orange-200/20 px-5 py-10 pb-32 sm:px-10 md:pb-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-zinc-500">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-indigo-200/85">
           <p>Map Explainer Agent Kit · MIT · Built by <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">@CLAWRENAi</a></p>
           <p className="flex flex-wrap gap-x-5 gap-y-2">
             <a className="underline-draw" href={REPO} target="_blank" rel="noreferrer">GitHub</a>
@@ -744,14 +744,14 @@ export default function App() {
             <a className="underline-draw" href="mailto:maliot100x@muse.ai">maliot100x@muse.ai</a>
           </p>
         </div>
-        <p className="mx-auto mt-4 max-w-6xl text-xs text-zinc-600">Voice: Kokoro (Apache-2.0) · Timings: faster-whisper (MIT) · Map: NASA Blue Marble · Shapes: Natural Earth — public domain.</p>
+        <p className="mx-auto mt-4 max-w-6xl text-xs text-indigo-300">Voice: Kokoro (Apache-2.0) · Timings: faster-whisper (MIT) · Map: NASA Blue Marble · Shapes: Natural Earth — public domain.</p>
       </footer>
 
       {/* mobile bottom tab bar */}
-      <nav className="fixed inset-x-3 bottom-3 z-50 grid grid-cols-4 rounded-full border border-white/12 bg-[#1a0b24]/85 p-1.5 backdrop-blur-xl md:hidden" aria-label="Site tabs">
+      <nav className="fixed inset-x-3 bottom-3 z-50 grid grid-cols-4 rounded-full border border-white/12 bg-[#0a0e27]/94 p-1.5 backdrop-blur-xl md:hidden" aria-label="Site tabs">
         {TABS.map(t => (
           <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? 'page' : undefined}
-            className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold ${tab === t.id ? 'bg-white text-black' : 'text-zinc-300'}`}>
+            className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold ${tab === t.id ? 'bg-white text-black' : 'text-indigo-100'}`}>
             <t.icon size={18} />{t.label.replace('Live ', '')}
           </button>
         ))}

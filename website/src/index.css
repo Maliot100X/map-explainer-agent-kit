@@ -130,3 +130,41 @@ body{background:#120818}
 @media (max-width:767px){.tools-track{scroll-snap-type:x mandatory}.tools-track>*{scroll-snap-align:center}}
 @media (prefers-reduced-motion:reduce){.pin-card{position:relative;margin-bottom:1rem}}
 .hud-bar{transform-origin:0 50%}
+
+/* ===== V5 READABILITY SYSTEM (Minir screenshot fix) =====
+   Dark navy glass cards, white text, fluid dimmed behind content.
+   Brand: Maliot100X navy #0A0E27, cyan-violet, coral accent. */
+:root{--navy:#0a0e27;--ink-text:#f5f7ff;--soft-text:#c7d2fe}
+body{background:var(--navy);color:var(--ink-text);font-size:16px;line-height:1.6}
+.glass{background:linear-gradient(155deg,rgba(10,14,39,.80),rgba(16,20,54,.74) 55%,rgba(8,26,44,.78));
+ border:1px solid rgba(103,232,249,.28);backdrop-filter:blur(18px) saturate(1.15);
+ box-shadow:0 24px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08)}
+.glass p,.glass li{color:var(--soft-text)}
+.pin-card{background:linear-gradient(155deg,rgba(10,14,39,.92),rgba(22,16,58,.88) 55%,rgba(8,32,48,.90));
+ border:1px solid rgba(167,139,250,.35)}
+.band{background:linear-gradient(100deg,rgba(10,14,39,.86),rgba(30,16,60,.84) 50%,rgba(8,40,48,.86))}
+.marquee-track span{color:#ffe0d6}
+.eyebrow{color:#ffb59d;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+.grad-text{background:linear-gradient(92deg,#ffffff 8%,#ffd9cc 34%,#ff8a75 55%,#ff7aa2 72%,#c4b5fd 90%,#5eead4 108%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 18px rgba(5,8,25,.75))}
+h1,h2,h3{text-shadow:0 2px 22px rgba(5,8,25,.55)}
+.hero p{text-shadow:0 1px 14px rgba(5,8,25,.8)}
+/* fluid becomes art behind content, not noise fighting text */
+.fluid-drift::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(7,10,32,.30),rgba(7,10,32,.18) 40%,rgba(7,10,32,.40))}
+.coral-fallback{filter:brightness(.72) saturate(1.05)}
+.blob{opacity:.34}
+/* readable body copy everywhere */
+main p{line-height:1.65}
+.glass p,.pin-card p,article p{font-size:1rem}
+@media (max-width:767px){
+ body{font-size:16.5px}
+ .glass p,.pin-card p,article p{font-size:1.02rem;line-height:1.68}
+ h1{line-height:1.02}
+}
+/* chat + inputs on dark */
+input::placeholder{color:rgba(199,210,254,.72)!important}
+/* footer/header text lift */
+footer{color:var(--soft-text)}
+@media (prefers-reduced-motion:reduce){.grad-text{animation:none!important}}
