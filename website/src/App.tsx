@@ -9,7 +9,23 @@ import {
   Volume2, Wind, Clapperboard, BookOpen, FolderGit2, Bot, MessagesSquare,
 } from 'lucide-react'
 import Globe from './Globe'
-import Avatar from './Avatar'
+import Live2D from './Live2D'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
+import { Marquee } from '@/components/ui/marquee'
+import { BorderBeam } from '@/components/ui/border-beam'
+import { NumberTicker } from '@/components/ui/number-ticker'
+import { ShimmerButton } from '@/components/ui/shimmer-button'
+import { Spotlight } from '@/components/ui/spotlight'
+import { BackgroundBeams } from '@/components/ui/background-beams'
+import { CardContainer, CardBody, CardItem } from '@/components/ui/3d-card'
+import BlurText from '@/components/BlurText'
+import Aurora from '@/components/Aurora'
+import SpotlightCard from '@/components/SpotlightCard'
 import { SAMPLE_QUESTIONS, answerQuestion } from './kb'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -162,11 +178,14 @@ function Home({ go }: { go: (t: Tab) => void }) {
         <div className="hero-globe pointer-events-none absolute inset-0 mx-auto aspect-square max-h-[92svh] w-full max-w-[880px] opacity-90">
           <Globe />
         </div>
+        <Spotlight className="-top-40 left-0 md:-top-20 md:left-60" fill="#35d6ff" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-50"><Aurora colorStops={["#35d6ff","#2f8dff","#39d353"]} amplitude={0.7} blend={0.6} /></div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#050505_82%)]" />
         <div className="relative mx-auto w-full max-w-6xl">
           <p className="hero-in eyebrow">Free · Open source · Runs on your machine</p>
           <h1 className="hero-in mt-4 max-w-4xl font-[family-name:var(--font-display)] text-[13vw] leading-[0.95] font-extrabold tracking-tight text-white sm:text-7xl lg:text-8xl">
-            Make the map<br />tell the story.
+            <BlurText text="Make the map" delay={60} animateBy="words" direction="top" />
+            <BlurText text="tell the story." delay={60} animateBy="words" direction="top" />
           </h1>
           <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-zinc-300">
             Voiced, sound-designed vertical map explainers — every frame drawn by code.
@@ -181,16 +200,16 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <a href={REPO} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white">
               <Star size={18} className="text-amber-300" /> Star on GitHub
             </a>
-            <button onClick={() => go('agent')} className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full px-2 py-3 font-bold text-cyan-300">
-              Ask the live guide <ArrowRight size={18} />
-            </button>
+            <ShimmerButton onClick={() => go('agent')} className="min-h-12 font-bold">
+              Ask Nekomi, the live guide <ArrowRight size={18} className="ml-2" />
+            </ShimmerButton>
           </div>
           <p className="hero-in mt-5 max-w-xl text-sm text-zinc-400">
             Follow <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">@CLAWRENAi</a> —
             grateful if you found this helpful. If you loved the free tool, please leave a star.
           </p>
           <div className="hero-in mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs tracking-wider text-zinc-400 uppercase">
-            <span><b className="text-white">1080×1920</b> · 30 fps</span>
+            <span><b className="text-white"><NumberTicker value={1080} />×<NumberTicker value={1920} /></b> · 30 fps</span>
             <span><b className="text-white">6</b> local voices</span>
             <span><b className="text-white">0</b> API bills</span>
             <span><b className="text-white">1</b> command install</span>
@@ -198,18 +217,12 @@ function Home({ go }: { go: (t: Tab) => void }) {
         </div>
       </section>
 
-      {/* MARQUEE */}
-      <div className="overflow-hidden border-y border-white/10 py-3" aria-hidden="true">
-        <div className="marquee-track flex w-max gap-8 font-mono text-xs tracking-[.25em] whitespace-nowrap text-zinc-500 uppercase">
-          {Array.from({ length: 2 }).map((_, k) => (
-            <span key={k} className="flex gap-8">
-              {['Satellite map', 'Flying camera', 'Word-timed captions', 'Glowing zones', 'Counting numbers', 'Synthesized SFX', 'Sources on screen', 'Drawn by code'].map(w => (
-                <span key={w} className="flex items-center gap-8">{w}<span className="text-cyan-400">◆</span></span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* MARQUEE — Magic UI */}
+      <Marquee pauseOnHover className="border-y border-white/10 py-3 [--duration:28s]" aria-hidden="true">
+        {['Satellite map','Flying camera','Word-timed captions','Glowing zones','Counting numbers','Synthesized SFX','Sources on screen','Drawn by code'].map(w => (
+          <span key={w} className="mx-4 flex items-center gap-8 font-mono text-xs tracking-[.25em] whitespace-nowrap text-zinc-500 uppercase">{w}<span className="text-cyan-400">◆</span></span>
+        ))}
+      </Marquee>
 
       {/* DEMOS */}
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-10">
@@ -220,7 +233,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
             { title: 'The Sahara Feeds the Amazon', meta: '31s · 27.7M tons of dust cross the Atlantic', src: 'https://github.com/user-attachments/assets/fae4c5b2-d2ac-4cd8-b09e-2906de1d3460', poster: '/images/sahara-amazon-cover.jpg', sheet: '/images/sahara-sheet.jpg', code: `${REPO}/blob/main/examples/sahara-amazon/film.js` },
             { title: 'Serbia Factory Explosions', meta: '56s · breaking-news explainer, researched same day', src: 'https://github.com/user-attachments/assets/01650fab-55e2-48e0-90e5-405b0bd09e7d', poster: '/images/serbia-baric-cover.jpg', sheet: '/images/serbia-sheet.jpg', code: `${REPO}/blob/main/examples/serbia-baric/film.js` },
           ].map(v => (
-            <article key={v.title} className="reveal card-lift glass overflow-hidden rounded-3xl">
+            <Card key={v.title} className="reveal card-lift glass overflow-hidden rounded-3xl border-white/10 bg-transparent py-0">
               <video controls playsInline preload="metadata" poster={v.poster} src={v.src} className="aspect-[9/16] max-h-[560px] w-full bg-black object-contain" />
               <div className="p-5">
                 <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Play size={18} className="text-cyan-300" />{v.title}</h3>
@@ -229,7 +242,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
                   Read its exact film.js <ArrowUpRight size={15} />
                 </a>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
         <img src="/images/preview.jpg" alt="Frames from the Sahara to Amazon example film" className="reveal mt-6 w-full rounded-3xl border border-white/10" loading="lazy" />
@@ -268,16 +281,16 @@ function Home({ go }: { go: (t: Tab) => void }) {
         <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white sm:text-5xl">The kit behind the films</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map(t => (
-            <article key={t.name} className="reveal card-lift glass rounded-3xl p-6">
+            <SpotlightCard key={t.name} className="reveal card-lift glass rounded-3xl p-6" spotlightColor="rgba(53,214,255,0.18)">
               <t.icon size={26} style={{ color: t.color }} />
               <h3 className="mt-4 text-lg font-bold text-white">{t.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t.body}</p>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
         <div className="reveal mt-6 flex flex-wrap gap-2 font-mono text-xs text-zinc-400">
           {['zone', 'country', 'wind', 'arrow', 'ring', 'pulse', 'icon', 'label', 'title', 'counter', 'grade', 'source'].map(l => (
-            <span key={l} className="rounded-full border border-white/12 px-3 py-1.5">{l}</span>
+            <Badge key={l} variant="outline" className="font-mono text-zinc-300">{l}</Badge>
           ))}
           <span className="px-2 py-1.5 text-zinc-500">— the film.js layer vocabulary</span>
         </div>
@@ -305,21 +318,23 @@ function Home({ go }: { go: (t: Tab) => void }) {
       <section className="mx-auto max-w-4xl px-5 py-20 sm:px-10">
         <p className="reveal eyebrow">Questions</p>
         <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white">Before you ask</h2>
-        <div className="mt-8 space-y-3">
+        <Accordion type="single" collapsible className="reveal mt-8 space-y-3">
           {[
             ['Does it cost anything?', 'No. MIT-licensed and fully local: Kokoro voice (Apache-2.0), kokoro-onnx and faster-whisper (MIT), NASA Blue Marble map and Natural Earth shapes (public domain). No API bills, no editor subscription.'],
             ['Which agents can run it?', 'Any agent with a shell — Claude Code, Codex, Cursor and friends. The copy-paste prompt above carries the full setup, verification and rules.'],
-            ['Chromium download failed. Now what?', 'Symlink an existing Playwright Chromium to the revision your Playwright wants (e.g. chromium-1255 → chromium-1259, plus the headless shell). render.cjs then runs unmodified. The live guide on the Agent tab walks through fixes like this.'],
+            ['Chromium download failed. Now what?', 'Symlink an existing Playwright Chromium to the revision your Playwright wants (e.g. chromium-1255 to chromium-1259, plus the headless shell). render.cjs then runs unmodified. Nekomi on the Agent tab walks through fixes like this.'],
             ['Why does my map look soft?', 'You zoomed past span 20. Stay wider and mark small places with a ring — unless the story is one small place, then go closer and accept some softness.'],
             ['Something broke. Where do I report it?', 'The Discussion tab. Best format: ask your agent what errors block the full workflow and paste its exact audit. Or email maliot100x@muse.ai.'],
           ].map(([q, a]) => (
-            <details key={q} className="reveal glass group rounded-2xl px-5 py-4">
-              <summary className="min-h-11 cursor-pointer list-none font-bold text-white marker:hidden">{q}</summary>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{a}</p>
-            </details>
+            <AccordionItem key={q} value={q} className="glass rounded-2xl border-white/10 px-5">
+              <AccordionTrigger className="min-h-11 font-bold text-white">{q}</AccordionTrigger>
+              <AccordionContent className="text-sm leading-relaxed text-zinc-400">{a}</AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
-        <div className="reveal mt-14 rounded-3xl border border-cyan-400/25 bg-cyan-400/5 p-7 text-center sm:p-10">
+        </Accordion>
+        <div className="reveal relative mt-14 overflow-hidden rounded-3xl border border-cyan-400/25 bg-cyan-400/5 p-7 text-center sm:p-10">
+          <BackgroundBeams className="opacity-40" />
+          <BorderBeam size={220} duration={10} colorFrom="#35d6ff" colorTo="#ff5a4a" />
           <Wind className="mx-auto text-cyan-300" size={28} />
           <h3 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-extrabold text-white">Make the map tell the story.</h3>
           <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">Star the repo, follow @CLAWRENAi, and paste the prompt into your agent. Your first film is one topic away.</p>
@@ -366,7 +381,7 @@ function Repos() {
         {repos.map((r, i) => (
           <motion.a key={r.name} href={r.html_url} target="_blank" rel="noreferrer"
             initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className={`card-lift glass group rounded-3xl p-6 ${i === 0 ? 'md:col-span-2' : ''}`}>
+            className={`card-lift glass group block rounded-3xl p-6 ${i === 0 ? 'md:col-span-2' : ''}`}>
             <div className="flex items-start justify-between gap-4">
               <h3 className="flex items-center gap-2 text-xl font-bold break-all text-white">
                 <FolderGit2 size={20} className="shrink-0 text-cyan-300" />{r.name}
@@ -392,19 +407,41 @@ function Repos() {
   )
 }
 
+function VoiceBtn() {
+  const [state, setState] = useState('')
+  return (
+    <div className="mt-3 flex items-center gap-3">
+      <Button variant="outline" className="min-h-11 rounded-full border-white/20 bg-transparent text-white"
+        onClick={async () => {
+          setState('Checking voice…')
+          try {
+            const r = await fetch('/api/deepgram', { method: 'POST' })
+            setState(r.ok ? 'Voice grant ready — mic session can start.' : 'Voice needs the Deepgram env key on Vercel; text chat is fully live.')
+          } catch { setState('Voice endpoint unreachable here; text chat is fully live.') }
+        }}>
+        <Mic size={16} className="mr-2" /> Voice
+      </Button>
+      {state && <span className="text-xs text-zinc-400">{state}</span>}
+    </div>
+  )
+}
 interface Msg { role: 'user' | 'bot'; text: string }
 function Agent() {
-  const [msgs, setMsgs] = useState<Msg[]>([{ role: 'bot', text: 'Hey — I\'m Atlas, the map guide. I answer from the kit\'s own guides: install, voices, film.js layers, sound design and every known fix. Tap a question or type your own.' }])
+  const [msgs, setMsgs] = useState<Msg[]>([{ role: 'bot', text: 'Hey — I am Nekomi, your live map guide. I answer from the kit guides: install, voices, film.js layers, sound design and every known fix. Tap a question or type your own.' }])
   const [input, setInput] = useState('')
   const [talking, setTalking] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }) }, [msgs, talking])
-  const ask = (q: string) => {
+  const ask = async (q: string) => {
     const question = q.trim(); if (!question || talking) return
     setInput('')
     setMsgs(m => [...m, { role: 'user', text: question }])
     setTalking(true)
-    const full = answerQuestion(question)
+    let full = answerQuestion(question)
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) })
+      if (r.ok) { const d = await r.json(); if (d.text) full = d.text }
+    } catch { /* KB fallback stands */ }
     setTimeout(() => {
       setMsgs(m => [...m, { role: 'bot', text: '' }])
       let i = 0
@@ -419,12 +456,12 @@ function Agent() {
   return (
     <section className="mx-auto min-h-[100svh] max-w-6xl px-5 pt-28 pb-16 sm:px-10">
       <p className="eyebrow flex items-center gap-2"><span className="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" /> Live guide · answers from the kit guides</p>
-      <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white sm:text-6xl">Ask Atlas</h2>
+      <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white sm:text-6xl">Ask Nekomi</h2>
       <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[380px_1fr]">
         <div className="glass relative overflow-hidden rounded-3xl p-4">
-          <div className="floaty mx-auto aspect-[320/340] max-w-[320px]"><Avatar talking={talking} /></div>
+          <div className="mx-auto max-w-[340px]"><Live2D talking={talking} /></div>
           <p className="pb-2 text-center">
-            <span className="font-bold text-white">Atlas</span>
+            <span className="font-bold text-white">Nekomi · Live2D</span>
             <span className="block text-xs text-zinc-500">{talking ? 'Answering from the guides…' : 'Idle — blinking, listening, ready'}</span>
           </p>
           <div className="flex flex-wrap justify-center gap-2 pb-3">
@@ -444,7 +481,7 @@ function Agent() {
               </div>
             ))}
             {talking && msgs[msgs.length - 1]?.role === 'user' && (
-              <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md bg-white/7 px-4 py-3 text-sm text-zinc-400">Atlas is checking the guides…</div></div>
+              <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md bg-white/7 px-4 py-3 text-sm text-zinc-400">Nekomi is checking the guides…</div></div>
             )}
           </div>
           <div className="border-t border-white/10 p-4">
@@ -454,14 +491,15 @@ function Agent() {
               ))}
             </div>
             <form className="flex gap-2" onSubmit={e => { e.preventDefault(); ask(input) }}>
-              <label className="sr-only" htmlFor="ask">Ask Atlas a question</label>
-              <input id="ask" value={input} onChange={e => setInput(e.target.value)} placeholder="Ask about install, voices, layers, errors…"
-                className="min-h-12 flex-1 rounded-full border border-white/15 bg-black/50 px-5 text-white placeholder:text-zinc-500" />
-              <button type="submit" aria-label="Send question" className="btn-step inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-white px-4 font-bold text-black">
+              <label className="sr-only" htmlFor="ask">Ask Nekomi a question</label>
+              <Input id="ask" value={input} onChange={e => setInput(e.target.value)} placeholder="Ask about install, voices, layers, errors…"
+                className="min-h-12 flex-1 rounded-full border-white/15 bg-black/50 px-5 text-white placeholder:text-zinc-500" />
+              <Button type="submit" aria-label="Send question" className="btn-step min-h-12 min-w-12 rounded-full px-4">
                 <Send size={18} />
-              </button>
+              </Button>
             </form>
-            <p className="mt-3 text-xs text-zinc-500">Atlas answers only from the kit guides and says so when a question is outside them — no invented steps.</p>
+            <VoiceBtn />
+            <p className="mt-3 text-xs text-zinc-500">Nekomi answers from the kit guides (LLM brain when configured, grounded KB otherwise) and says so when a question is outside them — no invented steps.</p>
           </div>
         </div>
       </div>
@@ -472,8 +510,9 @@ function Agent() {
 function Discussion() {
   const audit = encodeURIComponent('Agent audit — errors blocking the full workflow')
   return (
-    <section className="mx-auto min-h-[100svh] max-w-6xl px-5 pt-28 pb-20 sm:px-10">
-      <p className="eyebrow">Feedback · Errors · Ideas</p>
+    <section className="relative mx-auto min-h-[100svh] max-w-6xl overflow-hidden px-5 pt-28 pb-20 sm:px-10">
+      <BackgroundBeams className="opacity-30" />
+      <p className="eyebrow relative">Feedback · Errors · Ideas</p>
       <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white sm:text-6xl">Tell us what broke</h2>
       <p className="mt-5 max-w-3xl text-lg leading-relaxed text-zinc-300">
         Share feedback or any errors spotted by you or your agent, so the repo keeps improving.
@@ -561,14 +600,15 @@ export default function App() {
               <span className="block font-mono text-[10px] tracking-[.3em] text-zinc-500 uppercase">Agent Kit</span>
             </span>
           </button>
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Site tabs">
-            {TABS.map(t => (
-              <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? 'page' : undefined}
-                className={`btn-step min-h-11 rounded-full px-4 py-2 text-sm font-bold ${tab === t.id ? 'bg-white text-black' : 'text-zinc-300 hover:text-white'}`}>
-                {t.label}
-              </button>
-            ))}
-          </nav>
+          <Tabs value={tab} onValueChange={v => go(v as Tab)} className="hidden md:block">
+            <TabsList className="rounded-full bg-white/5 p-1" aria-label="Site tabs">
+              {TABS.map(t => (
+                <TabsTrigger key={t.id} value={t.id} className="min-h-11 rounded-full px-4 text-sm font-bold data-[state=active]:bg-white data-[state=active]:text-black">
+                  {t.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
           <div className="flex items-center gap-2">
             <a href={X_URL} target="_blank" rel="noreferrer" aria-label="Follow @CLAWRENAi on X" className="btn-step glass grid min-h-11 min-w-11 place-items-center rounded-full text-white"><Twitter size={17} /></a>
             <a href={REPO} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-black">
