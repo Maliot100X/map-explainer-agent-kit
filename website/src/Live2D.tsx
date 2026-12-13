@@ -38,7 +38,7 @@ export default function Live2D({ talking, mouthRef }: { talking: boolean; mouthR
         el.appendChild(canvas)
         const pixiApp = new PIXI.Application({
           view: canvas, backgroundAlpha: 0, antialias: true,
-          resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true,
+          resolution: Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2), autoDensity: true,
           preserveDrawingBuffer: true,
         })
         app = pixiApp as never

@@ -176,16 +176,16 @@ export interface FluidConfig {
  */
 export function resolveFluidConfig(mobile: boolean): FluidConfig {
   return {
-    SIM_RESOLUTION: mobile ? 80 : 128,
-    DYE_RESOLUTION: mobile ? 384 : 1024,
+    SIM_RESOLUTION: mobile ? 64 : 128,
+    DYE_RESOLUTION: mobile ? 256 : 1024,
     DENSITY_DISSIPATION: 0.10,
     VELOCITY_DISSIPATION: 0.25,
     PRESSURE: 0.25,
-    PRESSURE_ITERATIONS: mobile ? 10 : 20,
+    PRESSURE_ITERATIONS: mobile ? 8 : 20,
     CURL: 10,
     SPLAT_RADIUS: 0.35,
     SPLAT_FORCE: 5000,
-    SHADING: true,
+    SHADING: !mobile,
     DPR_CAP: mobile ? 1 : 1.5,
     AMBIENT_INTERVAL: mobile ? 1.6 : 0.9,
     AMBIENT_WANDERERS: mobile ? 1 : 3,

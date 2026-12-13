@@ -67,6 +67,7 @@ export default function CoralFluid() {
 export function CursorGlow() {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (matchMedia('(pointer: coarse)').matches) return
     let x = innerWidth / 2, y = innerHeight / 3, tx = x, ty = y, raf = 0
     const move = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY }
     const loop = () => {
@@ -74,7 +75,7 @@ export function CursorGlow() {
       if (ref.current) ref.current.style.transform = `translate(${x - 260}px,${y - 260}px)`
       raf = requestAnimationFrame(loop)
     }
-    addEventListener('pointermove', move); raf = requestAnimationFrame(loop)
+    addEventListener('pointermove', move, { passive: true }); raf = requestAnimationFrame(loop)
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf) }
   }, [])
   return <div ref={ref} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[1] h-[520px] w-[520px] rounded-full opacity-60 mix-blend-screen"

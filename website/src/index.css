@@ -168,3 +168,15 @@ input::placeholder{color:rgba(199,210,254,.72)!important}
 /* footer/header text lift */
 footer{color:var(--soft-text)}
 @media (prefers-reduced-motion:reduce){.grad-text{animation:none!important}}
+
+/* ===== PERF (scroll smoothness, visual identity unchanged) =====
+   Mobile GPUs repaint backdrop-blur over the animated fluid every
+   frame while scrolling. Same navy glass look, cheaper blur radius;
+   cards are already ~80% opaque so the result reads identical. */
+@media (max-width:767px){
+ .glass{backdrop-filter:blur(6px) saturate(1.1)}
+ header,nav{backdrop-filter:blur(8px)!important}
+ .blob{filter:blur(26px)}
+ .grad-text{filter:none}
+}
+img{content-visibility:auto}

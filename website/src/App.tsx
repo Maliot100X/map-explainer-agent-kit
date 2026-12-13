@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -8,8 +8,8 @@ import {
   MessageSquare, Mic, Phone, PhoneOff, Play, Radio, Send, Sparkles, Star, Terminal, Timer,
   Volume2, Wind, Clapperboard, BookOpen, FolderGit2, Bot, MessagesSquare, Users, GitFork, CircleAlert,
 } from 'lucide-react'
-import Globe from './Globe'
-import Live2D from './Live2D'
+const Globe = lazy(() => import('./Globe'))
+const Live2D = lazy(() => import('./Live2D'))
 import CoralFluid, { CursorGlow, FluidBoundary } from './CoralFluid'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -258,7 +258,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
       {/* HERO */}
       <section className="hero relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 pt-24 pb-16 sm:px-10">
         <div className="hero-globe pointer-events-none absolute inset-0 mx-auto aspect-square max-h-[92svh] w-full max-w-[880px] opacity-90">
-          <Globe />
+          <Suspense fallback={null}><Globe /></Suspense>
         </div>
         <Spotlight className="-top-40 left-0 md:-top-20 md:left-60" fill="#ff6b5b" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-50"><Aurora colorStops={["#ff6b5b","#a78bfa","#2dd4bf"]} amplitude={0.9} blend={0.65} /></div>
@@ -554,7 +554,7 @@ function Community() {
     <section className="mx-auto min-h-[100svh] max-w-6xl px-5 pt-28 pb-20 sm:px-10">
       <p className="eyebrow">Community &amp; Projects</p>
       <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-6xl">Build in the open. Share yours.</h2>
-      <img src="/images/banner.jpg" alt="Maliot100X — AI agent kits, open source tools" className="mt-8 w-full rounded-3xl border border-white/10" />
+      <img loading="lazy" decoding="async" src="/images/banner.jpg" alt="Maliot100X — AI agent kits, open source tools" className="mt-8 w-full rounded-3xl border border-white/10" />
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         <a href={REPO} target="_blank" rel="noreferrer" className="card-lift glass overflow-hidden rounded-3xl">
           <img src="/images/kit.jpg" alt="Map Explainer Agent Kit by Maliot100X" className="w-full" loading="lazy" />
@@ -602,7 +602,7 @@ function Community() {
             Posts and comments live in GitHub Discussions — open to everyone, reply to anyone,
             share your project, your film, or your agent's error audit.
           </p>
-          <img src="/images/avatar.jpg" alt="Maliot100X robot avatar" className="mt-5 h-24 w-24 rounded-full border border-cyan-400/40 object-cover" />
+          <img loading="lazy" decoding="async" src="/images/avatar.jpg" alt="Maliot100X robot avatar" className="mt-5 h-24 w-24 rounded-full border border-cyan-400/40 object-cover" />
           <div className="mt-5 flex flex-wrap gap-3">
             <a href={`${REPO}/discussions`} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><MessagesSquare size={16} /> Open the wall</a>
             <a href={X_URL} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white"><Twitter size={16} /> @CLAWRENAi</a>
@@ -748,7 +748,7 @@ function Agent() {
       </div>
       <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-[290px_minmax(0,1fr)_230px]">
         <div className="glass relative overflow-hidden rounded-3xl p-3">
-          <div className="spring-stage relative mx-auto max-w-[240px] lg:max-w-[260px]"><div className="ring-spin pointer-events-none absolute inset-4 rounded-full border-2 border-dashed border-orange-300/35" /><Live2D talking={talking} mouthRef={mouthRef.current} /></div>
+          <div className="spring-stage relative mx-auto max-w-[240px] lg:max-w-[260px]"><div className="ring-spin pointer-events-none absolute inset-4 rounded-full border-2 border-dashed border-orange-300/35" /><Suspense fallback={null}><Live2D talking={talking} mouthRef={mouthRef.current} /></Suspense></div>
           <div className="flex flex-col items-center gap-2 pb-2">
             <button onClick={toggleCall} aria-pressed={call === 'live'}
               className={`btn-step flex min-h-12 items-center gap-2 rounded-full px-7 py-2.5 text-base font-extrabold text-white shadow-lg ${call === 'live' || call === 'connecting' ? 'bg-gradient-to-r from-red-500 to-rose-500' : 'bg-gradient-to-r from-[#ff6b5b] to-[#ff5a8c]'}`}>

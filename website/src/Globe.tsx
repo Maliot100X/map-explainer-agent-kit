@@ -8,7 +8,7 @@ export default function Globe() {
     const canvas = ref.current
     if (!canvas) return
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2))
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100)
     camera.position.z = 7.2
@@ -65,14 +65,16 @@ export default function Globe() {
 
     let mx = 0, my = 0, lastScroll = scrollY, scrollSpin = 0
     const onMove = (e: PointerEvent) => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5) }
-    addEventListener('pointermove', onMove)
+    addEventListener('pointermove', onMove, { passive: true })
     const resize = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix()
     }
     resize(); addEventListener('resize', resize)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf = 0, last = performance.now()
+    let raf = 0, last = performance.now(), visible = true
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { rootMargin: '80px' })
+    io.observe(canvas)
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05); last = now
       if (!reduced) {
@@ -86,11 +88,11 @@ export default function Globe() {
         group.position.x += ((mx * 0.4) - group.position.x) * 0.04
         for (const p of pulses) { p.t = (p.t + dt * p.speed) % 1; p.mesh.position.copy(p.curve.getPoint(p.t)) }
       }
-      renderer.render(scene, camera)
+      if (visible && !document.hidden) renderer.render(scene, camera)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', onMove); removeEventListener('resize', resize); renderer.dispose() }
+    return () => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener('pointermove', onMove); removeEventListener('resize', resize); renderer.dispose() }
   }, [])
   return <canvas ref={ref} className="h-full w-full" aria-hidden="true" />
 }
