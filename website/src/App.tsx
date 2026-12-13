@@ -5,7 +5,7 @@ import Lenis from 'lenis'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   ArrowRight, ArrowUpRight, Check, Copy, Globe2, Layers, Mail, MapPin,
-  MessageSquare, Mic, Play, Radio, Send, Sparkles, Star, Terminal, Timer,
+  MessageSquare, Mic, Phone, PhoneOff, Play, Radio, Send, Sparkles, Star, Terminal, Timer,
   Volume2, Wind, Clapperboard, BookOpen, FolderGit2, Bot, MessagesSquare,
 } from 'lucide-react'
 import Globe from './Globe'
@@ -28,6 +28,7 @@ import BlurText from '@/components/BlurText'
 import Aurora from '@/components/Aurora'
 import SpotlightCard from '@/components/SpotlightCard'
 import { SAMPLE_QUESTIONS, answerQuestion } from './kb'
+import { VoiceCall, type CallState } from './voice'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -279,7 +280,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <Magnetic><a href={X_URL} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><Twitter size={18} /> Follow @CLAWRENAi</a></Magnetic>
             <Magnetic><a href={REPO} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white"><Star size={18} className="text-amber-300" /> Star on GitHub</a></Magnetic>
             <Magnetic><ShimmerButton onClick={() => go('agent')} className="min-h-12 font-bold">
-              Ask Nekomi, the live guide <ArrowRight size={18} className="ml-2" /></ShimmerButton></Magnetic>
+              Ask Maliot's Favor Assistant <ArrowRight size={18} className="ml-2" /></ShimmerButton></Magnetic>
           </div>
           <p className="hero-in mt-5 max-w-xl text-sm text-indigo-200">
             Follow <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">@CLAWRENAi</a> —
@@ -412,7 +413,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
           {[
             ['Does it cost anything?', 'No. MIT-licensed and fully local: Kokoro voice (Apache-2.0), kokoro-onnx and faster-whisper (MIT), NASA Blue Marble map and Natural Earth shapes (public domain). No API bills, no editor subscription.'],
             ['Which agents can run it?', 'Any agent with a shell — Claude Code, Codex, Cursor and friends. The copy-paste prompt above carries the full setup, verification and rules.'],
-            ['Chromium download failed. Now what?', 'Symlink an existing Playwright Chromium to the revision your Playwright wants (e.g. chromium-1255 to chromium-1259, plus the headless shell). render.cjs then runs unmodified. Nekomi on the Agent tab walks through fixes like this.'],
+            ['Chromium download failed. Now what?', 'Symlink an existing Playwright Chromium to the revision your Playwright wants (e.g. chromium-1255 to chromium-1259, plus the headless shell). render.cjs then runs unmodified. The Favor Assistant on the Agent tab walks through fixes like this.'],
             ['Why does my map look soft?', 'You zoomed past span 20. Stay wider and mark small places with a ring — unless the story is one small place, then go closer and accept some softness.'],
             ['Something broke. Where do I report it?', 'The Discussion tab. Best format: ask your agent what errors block the full workflow and paste its exact audit. Or email maliot100x@muse.ai.'],
           ].map(([q, a]) => (
@@ -505,71 +506,78 @@ function Repos() {
   )
 }
 
-function VoiceBtn() {
-  const [state, setState] = useState('')
-  return (
-    <div className="mt-3 flex items-center gap-3">
-      <Button variant="outline" className="min-h-11 rounded-full border-white/20 bg-transparent text-white"
-        onClick={async () => {
-          setState('Checking voice…')
-          try {
-            const r = await fetch('/api/deepgram', { method: 'POST' })
-            setState(r.ok ? 'Voice grant ready — mic session can start.' : 'Voice needs the Deepgram env key on Vercel; text chat is fully live.')
-          } catch { setState('Voice endpoint unreachable here; text chat is fully live.') }
-        }}>
-        <Mic size={16} className="mr-2" /> Voice
-      </Button>
-      {state && <span className="text-xs text-indigo-200">{state}</span>}
-    </div>
-  )
-}
 interface Msg { role: 'user' | 'bot'; text: string }
 function Agent() {
-  const [msgs, setMsgs] = useState<Msg[]>([{ role: 'bot', text: 'Hey — I am Nekomi, your live map guide. I answer from the kit guides: install, voices, film.js layers, sound design and every known fix. Tap a question or type your own.' }])
+  const [msgs, setMsgs] = useState<Msg[]>([{ role: 'bot', text: "Hey — I'm Maliot's Favor Assistant, your live map guide. Tap Call and talk to me, or type: install, voices, film.js layers, sound design, every known fix." }])
   const [input, setInput] = useState('')
   const [talking, setTalking] = useState(false)
+  const [call, setCall] = useState<CallState>('idle')
+  const [callMsg, setCallMsg] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
+  const voiceRef = useRef<VoiceCall | null>(null)
+  const mouthRef = useRef({ current: 0 })
   useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }) }, [msgs, talking])
+  useEffect(() => () => voiceRef.current?.stop(false), [])
+  const getVoice = () => {
+    if (!voiceRef.current) {
+      voiceRef.current = new VoiceCall({
+        onState: (s, msg) => { setCall(s); setCallMsg(msg || '') },
+        onTranscript: (role, text) => setMsgs(m => [...m, { role, text }]),
+        onSpeaking: setTalking,
+      })
+      mouthRef.current = voiceRef.current.mouth
+    }
+    return voiceRef.current
+  }
+  const toggleCall = async () => {
+    if (call === 'live' || call === 'connecting') { getVoice().stop(); return }
+    await getVoice().start()
+  }
   const ask = async (q: string) => {
     const question = q.trim(); if (!question || talking) return
     setInput('')
+    const history = msgs.slice(-8).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }))
     setMsgs(m => [...m, { role: 'user', text: question }])
     setTalking(true)
     let full = answerQuestion(question)
     try {
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) })
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, history }) })
       if (r.ok) { const d = await r.json(); if (d.text) full = d.text }
     } catch { /* KB fallback stands */ }
-    setTimeout(() => {
-      setMsgs(m => [...m, { role: 'bot', text: '' }])
-      let i = 0
-      const iv = setInterval(() => {
-        i += Math.max(2, Math.round(full.length / 90))
-        const slice = full.slice(0, i)
-        setMsgs(m => { const c = [...m]; c[c.length - 1] = { role: 'bot', text: slice }; return c })
-        if (i >= full.length) { clearInterval(iv); setTalking(false) }
-      }, 24)
-    }, 450)
+    setMsgs(m => [...m, { role: 'bot', text: full }])
+    const spoke = await getVoice().speakText(full.replace(/[#*`]/g, '').slice(0, 600))
+    if (!spoke) setTimeout(() => setTalking(false), Math.min(6000, 1200 + full.length * 18))
   }
+  const status = call === 'live' ? 'Live call — speak now, interrupt anytime'
+    : call === 'connecting' ? 'Connecting… allow the microphone'
+    : talking ? 'Speaking…'
+    : 'Idle — blinking, listening, ready'
   return (
     <section className="mx-auto min-h-[100svh] max-w-6xl px-5 pt-28 pb-16 sm:px-10">
-      <p className="eyebrow flex items-center gap-2"><span className="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" /> Live guide · answers from the kit guides</p>
-      <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-6xl">Ask Nekomi</h2>
+      <p className="eyebrow flex items-center gap-2"><span className="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" /> Live voice agent · Deepgram realtime · fixed female voice</p>
+      <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-6xl">Maliot's Favor Assistant</h2>
       <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[380px_1fr]">
         <div className="glass relative overflow-hidden rounded-3xl p-4">
-          <div className="spring-stage relative mx-auto max-w-[340px] hover:-translate-y-1.5 hover:rotate-[.6deg]"><div className="ring-spin pointer-events-none absolute inset-4 rounded-full border-2 border-dashed border-orange-300/35" /><Live2D talking={talking} /></div>
+          <div className="spring-stage relative mx-auto max-w-[340px] hover:-translate-y-1.5 hover:rotate-[.6deg]"><div className="ring-spin pointer-events-none absolute inset-4 rounded-full border-2 border-dashed border-orange-300/35" /><Live2D talking={talking} mouthRef={mouthRef.current} /></div>
           <p className="pb-2 text-center">
-            <span className="font-bold text-white">Nekomi · Live2D</span>
-            <span className="block text-xs text-indigo-200/85">{talking ? 'Answering from the guides…' : 'Idle — blinking, listening, ready'}</span>
+            <span className="font-bold text-white">Maliot's Favor Assistant</span>
+            <span className="block text-xs text-indigo-200/85" role="status">{status}</span>
           </p>
-          <div className="flex flex-wrap justify-center gap-2 pb-3">
-            {['Install', 'Voices', 'Layers', 'Fixes'].map(t => (
-              <span key={t} className="rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] tracking-wider text-indigo-200 uppercase">{t}</span>
-            ))}
+          <div className="flex flex-col items-center gap-2 pb-3">
+            <button onClick={toggleCall} aria-pressed={call === 'live'}
+              className={`btn-step flex min-h-14 items-center gap-2 rounded-full px-8 py-3 text-base font-extrabold text-white shadow-lg ${call === 'live' || call === 'connecting' ? 'bg-gradient-to-r from-red-500 to-rose-500' : 'bg-gradient-to-r from-[#ff6b5b] to-[#ff5a8c]'}`}>
+              {call === 'live' || call === 'connecting' ? <><PhoneOff size={20} /> End call</> : <><Phone size={20} /> Call her</>}
+            </button>
+            {callMsg && <p className="max-w-[320px] text-center text-xs text-amber-200" role="alert">{callMsg}</p>}
+            <div className="flex flex-wrap justify-center gap-2">
+              {['Install', 'Voices', 'Layers', 'Fixes'].map(t => (
+                <span key={t} className="rounded-full border border-white/12 px-3 py-1 font-mono text-[11px] tracking-wider text-indigo-200 uppercase">{t}</span>
+              ))}
+            </div>
           </div>
         </div>
         <div className="glass flex min-h-[560px] flex-col overflow-hidden rounded-3xl">
-          <div ref={scrollRef} className="chat-scroll flex-1 space-y-4 overflow-y-auto p-5">
+          <div ref={scrollRef} className="chat-scroll flex-1 space-y-4 overflow-y-auto p-5" aria-live="polite">
             {msgs.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words ${
@@ -578,8 +586,8 @@ function Agent() {
                 </div>
               </div>
             ))}
-            {talking && msgs[msgs.length - 1]?.role === 'user' && (
-              <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md bg-[#141b45]/90 px-4 py-3 text-sm text-indigo-200">Nekomi is checking the guides…</div></div>
+            {talking && msgs[msgs.length - 1]?.role === 'user' && call !== 'live' && (
+              <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md bg-[#141b45]/90 px-4 py-3 text-sm text-indigo-200">Checking the guides…</div></div>
             )}
           </div>
           <div className="border-t border-white/10 p-4">
@@ -589,15 +597,14 @@ function Agent() {
               ))}
             </div>
             <form className="flex gap-2" onSubmit={e => { e.preventDefault(); ask(input) }}>
-              <label className="sr-only" htmlFor="ask">Ask Nekomi a question</label>
+              <label className="sr-only" htmlFor="ask">Ask Maliot's Favor Assistant a question</label>
               <Input id="ask" value={input} onChange={e => setInput(e.target.value)} placeholder="Ask about install, voices, layers, errors…"
                 className="min-h-12 flex-1 rounded-full border-white/15 bg-black/50 px-5 text-white placeholder:text-indigo-200/70" />
               <Button type="submit" aria-label="Send question" className="btn-step min-h-12 min-w-12 rounded-full px-4">
                 <Send size={18} />
               </Button>
             </form>
-            <VoiceBtn />
-            <p className="mt-3 text-xs text-indigo-200/85">Nekomi answers from the kit guides (LLM brain when configured, grounded KB otherwise) and says so when a question is outside them — no invented steps.</p>
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-indigo-200/85"><Mic size={13} /> Live call: Deepgram Flux listening, DeepSeek brain, one fixed female voice, realtime lip-sync. Text replies are spoken in the same voice when keys are set; grounded KB otherwise — no invented steps.</p>
           </div>
         </div>
       </div>

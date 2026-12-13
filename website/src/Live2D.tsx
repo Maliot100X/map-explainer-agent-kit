@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Avatar from './Avatar'
 
-/** Nekomi Live2D (Cubism) via pixi-live2d-display + pixi.js — same stack
+/** Maliot's Favor Assistant Live2D (Cubism) via pixi-live2d-display + pixi.js — same stack
  *  proven in pro-studio. Idle motion, auto-blink (EyeBlink group),
  *  ParamMouthOpenY driven while answering, Henshin form on Param3.
  *  Falls back to the Atlas SVG only if WebGL/model truly fails. */
-export default function Live2D({ talking }: { talking: boolean }) {
+export default function Live2D({ talking, mouthRef }: { talking: boolean; mouthRef?: { current: number } }) {
   const host = useRef<HTMLDivElement>(null)
   const talkingRef = useRef(talking)
   talkingRef.current = talking
@@ -66,7 +66,8 @@ export default function Live2D({ talking }: { talking: boolean }) {
         }).coreModel
         let mouth = 0, param3 = 0
         const drive = () => {
-          const target = talkingRef.current ? 0.35 + Math.abs(Math.sin(Date.now() / 90)) * 0.6 : 0
+          const live = mouthRef?.current ?? 0
+          const target = live > 0.02 ? Math.min(1, live) : talkingRef.current ? 0.35 + Math.abs(Math.sin(Date.now() / 90)) * 0.6 : 0
           mouth += (target - mouth) * 0.45
           param3 += (formRef.current - param3) * 0.12
           try {
@@ -99,10 +100,10 @@ export default function Live2D({ talking }: { talking: boolean }) {
   }
   return (
     <div className="relative">
-      <div ref={host} className="aspect-[320/380] w-full" role="img" aria-label="Nekomi, the live 2D guide" />
+      <div ref={host} className="aspect-[320/380] w-full" role="img" aria-label="Maliot's Favor Assistant, the live 2D guide" />
       {status === 'loading' && (
         <p className="absolute inset-0 grid place-items-center font-mono text-xs tracking-widest text-cyan-300 uppercase">
-          Loading Nekomi Live2D…
+          Loading Maliot's Favor Assistant…
         </p>
       )}
       <button
