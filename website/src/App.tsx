@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import {
   ArrowRight, ArrowUpRight, Check, Copy, Globe2, Layers, Mail, MapPin,
   MessageSquare, Mic, Phone, PhoneOff, Play, Radio, Send, Sparkles, Star, Terminal, Timer,
-  Volume2, Wind, Clapperboard, BookOpen, FolderGit2, Bot, MessagesSquare,
+  Volume2, Wind, Clapperboard, BookOpen, FolderGit2, Bot, MessagesSquare, Users, GitFork, CircleAlert,
 } from 'lucide-react'
 import Globe from './Globe'
 import Live2D from './Live2D'
@@ -75,11 +75,12 @@ REPO: https://github.com/Maliot100X/map-explainer-agent-kit
    1080x1920, 30 fps. Deliver MP4 + cover + captions. Do not post anything
    without my explicit go-ahead.`
 
-type Tab = 'home' | 'repos' | 'agent' | 'discussion'
+type Tab = 'home' | 'repos' | 'agent' | 'community' | 'discussion'
 const TABS: { id: Tab; label: string; icon: typeof Globe2 }[] = [
   { id: 'home', label: 'Home', icon: Globe2 },
   { id: 'repos', label: 'Repos', icon: FolderGit2 },
   { id: 'agent', label: 'Live Agent', icon: Bot },
+  { id: 'community', label: 'Community', icon: Users },
   { id: 'discussion', label: 'Discussion', icon: MessagesSquare },
 ]
 
@@ -286,6 +287,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
             Follow <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">@CLAWRENAi</a> —
             grateful if you found this helpful. If you loved the free tool, please leave a star.
           </p>
+          <div className="hero-in mt-6"><RepoStats /></div>
           <div className="hero-in mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs tracking-wider text-indigo-200 uppercase">
             <span><b className="text-white"><NumberTicker value={1080} />×<NumberTicker value={1920} /></b> · 30 fps</span>
             <span><b className="text-white">6</b> local voices</span>
@@ -405,6 +407,8 @@ function Home({ go }: { go: (t: Tab) => void }) {
         </div>
       </section>
 
+      <FeedbackReview />
+
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-5 py-20 sm:px-10">
         <p className="reveal eyebrow">Questions</p>
@@ -436,6 +440,177 @@ function Home({ go }: { go: (t: Tab) => void }) {
         </div>
       </section>
     </div>
+  )
+}
+
+
+const EMAIL = 'maliot100x@muse.ai'
+function mailto(subject: string, body: string) {
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+function RepoStats() {
+  const [st, setSt] = useState<{ stars: number; forks: number; issues: number } | null>(null)
+  useEffect(() => {
+    fetch('https://api.github.com/repos/Maliot100X/map-explainer-agent-kit')
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(d => setSt({ stars: d.stargazers_count, forks: d.forks_count, issues: d.open_issues_count }))
+      .catch(() => {})
+  }, [])
+  return (
+    <a href={REPO} target="_blank" rel="noreferrer" className="glass inline-flex flex-wrap items-center gap-x-5 gap-y-1 rounded-full px-5 py-2.5 font-mono text-xs tracking-wider text-indigo-100 uppercase" aria-label="Live GitHub repository stats">
+      <span className="flex items-center gap-1.5"><Star size={14} className="text-amber-300" /> {st ? st.stars : '…'} stars</span>
+      <span className="flex items-center gap-1.5"><GitFork size={14} className="text-cyan-300" /> {st ? st.forks : '…'} forks</span>
+      <span className="flex items-center gap-1.5"><CircleAlert size={14} className="text-red-400" /> {st ? st.issues : '…'} open issues</span>
+      <span className="text-indigo-300 normal-case">live from GitHub</span>
+    </a>
+  )
+}
+
+function FeedbackReview() {
+  const [name, setName] = useState('')
+  const [feedback, setFeedback] = useState('')
+  const [rating, setRating] = useState(5)
+  const [review, setReview] = useState('')
+  const [reviews, setReviews] = useState<{ title: string; url: string }[]>([])
+  useEffect(() => {
+    fetch('https://api.github.com/repos/Maliot100X/map-explainer-agent-kit/issues?state=all&per_page=30')
+      .then(r => (r.ok ? r.json() : []))
+      .then((d: { title: string; html_url: string; pull_request?: unknown }[]) =>
+        setReviews(d.filter(i => !i.pull_request && /review|rating|★/i.test(i.title)).slice(0, 5).map(i => ({ title: i.title, url: i.html_url }))))
+      .catch(() => {})
+  }, [])
+  const fbBody = `Name: ${name || '(anonymous)'}\n\nFeedback / setup error / agent audit:\n${feedback}`
+  const rvBody = `Rating: ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} (${rating}/5)\nName: ${name || '(anonymous)'}\n\nReview:\n${review}`
+  const field = "w-full rounded-2xl border border-white/15 bg-black/50 px-4 py-3 text-white placeholder:text-indigo-200/70"
+  return (
+    <section className="mx-auto max-w-6xl px-5 py-20 sm:px-10">
+      <p className="reveal eyebrow">Open feedback · realtime reviews</p>
+      <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl">Send errors. Rate the kit.</h2>
+      <p className="reveal mt-4 max-w-3xl leading-relaxed text-indigo-200">
+        Hit a setup error, a missing piece, or your agent found a broken line? Send the exact audit —
+        it lands in the kit mailbox and becomes the fix for everyone. Email:{' '}
+        <a className="font-semibold text-white underline" href={mailto('Map Explainer Agent Kit feedback', '')}>{EMAIL}</a>
+      </p>
+      <div className="reveal mt-3"><CopyBtn text={EMAIL} label="Copy email" /></div>
+      <div className="mt-8 grid gap-5 lg:grid-cols-2">
+        <div className="reveal glass rounded-3xl p-6">
+          <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Mail size={20} className="text-cyan-300" /> Feedback / error box</h3>
+          <label className="mt-4 block text-sm font-semibold text-indigo-100" htmlFor="fb-name">Your name (optional)</label>
+          <input id="fb-name" value={name} onChange={e => setName(e.target.value)} placeholder="Name or GitHub handle" className={`${field} mt-1 min-h-12`} />
+          <label className="mt-4 block text-sm font-semibold text-indigo-100" htmlFor="fb-text">Setup errors, missing pieces, agent audit findings</label>
+          <textarea id="fb-text" value={feedback} onChange={e => setFeedback(e.target.value)} rows={6}
+            placeholder="Paste the exact error your agent hit, the command it ran, and what blocked the workflow…" className={`${field} mt-1`} />
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={mailto('Map Explainer feedback / agent error audit', fbBody)} className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><Send size={16} /> Send by email</a>
+            <CopyBtn text={fbBody} label="Copy feedback" />
+          </div>
+        </div>
+        <div className="reveal glass rounded-3xl p-6">
+          <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Star size={20} className="text-amber-300" /> Rate this repo</h3>
+          <div className="mt-4 flex gap-1" role="radiogroup" aria-label="Star rating">
+            {[1,2,3,4,5].map(n => (
+              <button key={n} role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} onClick={() => setRating(n)} className="btn-step grid min-h-11 min-w-11 place-items-center rounded-full">
+                <Star size={28} className={n <= rating ? 'fill-amber-300 text-amber-300' : 'text-indigo-300'} />
+              </button>
+            ))}
+            <span className="ml-2 self-center font-mono text-sm text-indigo-100">{rating}/5</span>
+          </div>
+          <label className="mt-3 block text-sm font-semibold text-indigo-100" htmlFor="rv-text">Your review</label>
+          <textarea id="rv-text" value={review} onChange={e => setReview(e.target.value)} rows={5}
+            placeholder="Did the install work? Did your agent finish the film? What should improve?" className={`${field} mt-1`} />
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={mailto(`Map Explainer review ${rating}/5`, rvBody)} className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><Send size={16} /> Send review</a>
+            <CopyBtn text={rvBody} label="Copy review" />
+          </div>
+          <div className="mt-6 border-t border-white/10 pt-4">
+            <h4 className="text-sm font-extrabold tracking-wider text-cyan-200 uppercase">Recent reviews</h4>
+            {reviews.length ? (
+              <ul className="mt-3 space-y-2 text-sm">{reviews.map(r => (
+                <li key={r.url}><a className="underline-draw text-indigo-100" href={r.url} target="_blank" rel="noreferrer">{r.title}</a></li>))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm leading-relaxed text-indigo-200">No public reviews yet — be the first. Send one above, or post it in <a className="font-semibold text-white underline" href={`${REPO}/discussions`} target="_blank" rel="noreferrer">GitHub Discussions</a> where everyone can reply.</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Community() {
+  const [repos, setRepos] = useState<Repo[]>(FALLBACK)
+  const [proj, setProj] = useState(''); const [link, setLink] = useState(''); const [desc, setDesc] = useState('')
+  useEffect(() => {
+    fetch('https://api.github.com/users/Maliot100X/repos?per_page=100&sort=updated')
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data: Repo[]) => { const top = [...data].sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 6); if (top.length) setRepos(top) })
+      .catch(() => {})
+  }, [])
+  const body = `Project: ${proj}\nLink: ${link}\n\n${desc}`
+  const field = "w-full rounded-2xl border border-white/15 bg-black/50 px-4 py-3 text-white placeholder:text-indigo-200/70"
+  return (
+    <section className="mx-auto min-h-[100svh] max-w-6xl px-5 pt-28 pb-20 sm:px-10">
+      <p className="eyebrow">Community &amp; Projects</p>
+      <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-6xl">Build in the open. Share yours.</h2>
+      <img src="/images/banner.jpg" alt="Maliot100X — AI agent kits, open source tools" className="mt-8 w-full rounded-3xl border border-white/10" />
+      <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <a href={REPO} target="_blank" rel="noreferrer" className="card-lift glass overflow-hidden rounded-3xl">
+          <img src="/images/kit.jpg" alt="Map Explainer Agent Kit by Maliot100X" className="w-full" loading="lazy" />
+          <div className="p-5"><h3 className="text-xl font-bold text-white">Map Explainer Agent Kit</h3>
+          <p className="mt-1 text-sm text-indigo-200">Featured project — voiced map explainers drawn by code. Star it, fork it, make your first film.</p></div>
+        </a>
+        <a href="https://github.com/Maliot100X?tab=repositories" target="_blank" rel="noreferrer" className="card-lift glass overflow-hidden rounded-3xl">
+          <img src="/images/projects.jpg" alt="Maliot100X open-source AI agent tools" className="w-full" loading="lazy" />
+          <div className="p-5"><h3 className="text-xl font-bold text-white">All Maliot100X projects</h3>
+          <p className="mt-1 text-sm text-indigo-200">Agent kits, video automation, trading tools and 3D web builders — all on GitHub.</p></div>
+        </a>
+      </div>
+      <h3 className="mt-12 font-[family-name:var(--font-display)] text-3xl font-extrabold text-white">Projects on GitHub</h3>
+      <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {repos.map(r => (
+          <a key={r.name} href={r.html_url} target="_blank" rel="noreferrer" className="card-lift glass rounded-3xl p-5">
+            <div className="flex items-start justify-between gap-3">
+              <h4 className="font-bold break-all text-white">{r.name}</h4>
+              <span className="flex shrink-0 items-center gap-1 font-mono text-sm text-amber-300"><Star size={14} />{r.stargazers_count}</span>
+            </div>
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-indigo-200">{r.description || 'Open the repo to see what it does.'}</p>
+            <p className="mt-3 font-mono text-xs tracking-wider text-indigo-300 uppercase">{r.language || 'Code'}</p>
+          </a>
+        ))}
+      </div>
+      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="glass rounded-3xl p-6">
+          <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Users size={20} className="text-cyan-300" /> Post your project</h3>
+          <p className="mt-2 text-sm leading-relaxed text-indigo-200">Anyone can share. Send it by email or open a GitHub Discussions thread where the community can comment.</p>
+          <label className="mt-4 block text-sm font-semibold text-indigo-100" htmlFor="cp-name">Project name</label>
+          <input id="cp-name" value={proj} onChange={e => setProj(e.target.value)} placeholder="My agent project" className={`${field} mt-1 min-h-12`} />
+          <label className="mt-3 block text-sm font-semibold text-indigo-100" htmlFor="cp-link">Link</label>
+          <input id="cp-link" value={link} onChange={e => setLink(e.target.value)} placeholder="https://github.com/you/project" className={`${field} mt-1 min-h-12`} />
+          <label className="mt-3 block text-sm font-semibold text-indigo-100" htmlFor="cp-desc">Description</label>
+          <textarea id="cp-desc" value={desc} onChange={e => setDesc(e.target.value)} rows={4} placeholder="What it does, who it helps, how to try it…" className={`${field} mt-1`} />
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={mailto(`Community project: ${proj || 'new project'}`, body)} className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><Send size={16} /> Send by email</a>
+            <a href={`${REPO}/discussions/new?category=general&title=${encodeURIComponent('Community project: ' + (proj || 'share yours'))}&body=${encodeURIComponent(body)}`} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white"><MessagesSquare size={16} /> Post in Discussions</a>
+            <CopyBtn text={body} label="Copy post" />
+          </div>
+        </div>
+        <div className="glass rounded-3xl p-6">
+          <h3 className="flex items-center gap-2 text-xl font-bold text-white"><MessagesSquare size={20} className="text-cyan-300" /> Community wall</h3>
+          <p className="mt-3 text-sm leading-relaxed text-indigo-200">
+            Posts and comments live in GitHub Discussions — open to everyone, reply to anyone,
+            share your project, your film, or your agent's error audit.
+          </p>
+          <img src="/images/avatar.jpg" alt="Maliot100X robot avatar" className="mt-5 h-24 w-24 rounded-full border border-cyan-400/40 object-cover" />
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={`${REPO}/discussions`} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><MessagesSquare size={16} /> Open the wall</a>
+            <a href={X_URL} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white"><Twitter size={16} /> @CLAWRENAi</a>
+          </div>
+          <p className="mt-4 text-sm text-indigo-200">No community posts pinned here yet — yours can be the first on the wall.</p>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -717,10 +892,7 @@ export default function App() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-[#0a0e27]/88 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-10">
           <button onClick={() => go('home')} className="flex min-h-11 items-center gap-2.5 text-left" aria-label="Map Explainer Agent Kit home">
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cyan-400/40">
-              <Globe2 size={20} className="text-cyan-300" />
-              <MapPin size={11} className="absolute -right-0.5 -top-0.5 text-red-400" />
-            </span>
+            <img src="/images/avatar.jpg" alt="Maliot100X robot avatar" className="h-10 w-10 shrink-0 rounded-full border border-cyan-400/50 object-cover" />
             <span className="leading-tight">
               <span className="block font-[family-name:var(--font-display)] text-sm font-extrabold tracking-wide text-white sm:text-base">MAP EXPLAINER</span>
               <span className="block font-mono text-[10px] tracking-[.3em] text-indigo-200/85 uppercase">Agent Kit</span>
@@ -750,6 +922,7 @@ export default function App() {
             {tab === 'home' && <Home go={go} />}
             {tab === 'repos' && <Repos />}
             {tab === 'agent' && <Agent />}
+            {tab === 'community' && <Community />}
             {tab === 'discussion' && <Discussion />}
           </motion.div>
         </AnimatePresence>
@@ -768,7 +941,7 @@ export default function App() {
       </footer>
 
       {/* mobile bottom tab bar */}
-      <nav className="fixed inset-x-3 bottom-3 z-50 grid grid-cols-4 rounded-full border border-white/12 bg-[#0a0e27]/94 p-1.5 backdrop-blur-xl md:hidden" aria-label="Site tabs">
+      <nav className="fixed inset-x-3 bottom-3 z-50 grid grid-cols-5 rounded-full border border-white/12 bg-[#0a0e27]/94 p-1.5 backdrop-blur-xl md:hidden" aria-label="Site tabs">
         {TABS.map(t => (
           <button key={t.id} onClick={() => go(t.id)} aria-current={tab === t.id ? 'page' : undefined}
             className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold ${tab === t.id ? 'bg-white text-black' : 'text-indigo-100'}`}>
