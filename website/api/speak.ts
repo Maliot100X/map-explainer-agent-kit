@@ -1,9 +1,10 @@
+import { envKey } from './_env'
 /** Fixed-voice TTS for text replies: aura-2-thalia-en, always.
  *  Key server-side only; no key -> honest 501, UI stays text. */
 export const VOICE = 'aura-2-thalia-en'
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 })
-  const key = process.env.DEEPGRAM_API_KEY
+  const key = envKey('DEEPGRAM_API_KEY')
   if (!key) return Response.json({ error: 'voice-needs-env-key' }, { status: 501 })
   const { text } = await req.json().catch(() => ({ text: '' }))
   if (!text) return Response.json({ error: 'text required' }, { status: 400 })

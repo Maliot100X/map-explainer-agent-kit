@@ -1,10 +1,11 @@
 import { BRAIN_BASE, BRAIN_MODEL } from './_prompt'
+import { envKey } from './_env'
 /** OpenAI-compatible brain proxy for Deepgram Voice Agent think.endpoint.
  *  Deepgram calls this URL; we add the TokenHarbor key server-side.
  *  Key ONLY from Vercel env TOKENHARBOR_API_KEY — never client/settings. */
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 })
-  const key = process.env.TOKENHARBOR_API_KEY
+  const key = envKey('TOKENHARBOR_API_KEY')
   if (!key) return Response.json({ error: 'brain-needs-env-key' }, { status: 501 })
   const body = await req.json().catch(() => null)
   if (!body?.messages) return Response.json({ error: 'messages required' }, { status: 400 })

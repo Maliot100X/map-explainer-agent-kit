@@ -1,9 +1,10 @@
 import { BRAIN_BASE, BRAIN_MODEL, SYSTEM_PROMPT } from './_prompt'
+import { envKey } from './_env'
 /** Text-chat brain: TokenHarbor deepseek-v4.1-flash:free, key from env only.
  *  No key -> 501, client falls back to grounded KB. */
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 })
-  const key = process.env.TOKENHARBOR_API_KEY
+  const key = envKey('TOKENHARBOR_API_KEY')
   if (!key) return Response.json({ error: 'brain-needs-env-key', fallback: 'kb' }, { status: 501 })
   const { question, history } = await req.json().catch(() => ({ question: '', history: [] }))
   if (!question) return Response.json({ error: 'question required' }, { status: 400 })
