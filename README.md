@@ -17,6 +17,8 @@ with situational sound effects. **No video model. No editor. No stock footage.**
 
 <img src="docs/images/preview.jpg" alt="Frames from the Sahara to Amazon example film" width="860">
 
+**🌐 Website: [map-explainer-agent-kit.vercel.app](https://map-explainer-agent-kit.vercel.app)** — demos, one-command install, live guide and discussion
+
 **Built by [@CLAWRENAi](https://x.com/CLAWRENAi)** · Follow for new explainers, skills and agent setups
 
 </div>
