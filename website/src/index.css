@@ -119,3 +119,14 @@ body{background:#120818}
 ::selection{background:var(--coral);color:#1a0b24}
 :focus-visible{outline-color:var(--coral)}
 @media (prefers-reduced-motion:reduce){.coral-fallback,.grad-text,.blob,.ring-spin{animation:none!important}}
+
+/* ===== V4 SCROLL / 3D POLISH ===== */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--coral),var(--pink),var(--violet),var(--teal))}
+.magnetic{display:inline-block;will-change:transform}
+.hover-zoom{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.group:hover .hover-zoom,video.hover-zoom:hover{transform:scale(1.035)}
+.pin-card{position:absolute;inset:0;will-change:transform,opacity;background:linear-gradient(150deg,rgba(38,14,44,.88),rgba(26,11,36,.82) 55%,rgba(10,32,38,.85))}
+.tools-track{scrollbar-width:none}.tools-track::-webkit-scrollbar{display:none}
+@media (max-width:767px){.tools-track{scroll-snap-type:x mandatory}.tools-track>*{scroll-snap-align:center}}
+@media (prefers-reduced-motion:reduce){.pin-card{position:relative;margin-bottom:1rem}}
+.hud-bar{transform-origin:0 50%}

@@ -178,8 +178,8 @@ export function resolveFluidConfig(mobile: boolean): FluidConfig {
   return {
     SIM_RESOLUTION: mobile ? 80 : 128,
     DYE_RESOLUTION: mobile ? 384 : 1024,
-    DENSITY_DISSIPATION: 0.12,
-    VELOCITY_DISSIPATION: 0.3,
+    DENSITY_DISSIPATION: 0.10,
+    VELOCITY_DISSIPATION: 0.25,
     PRESSURE: 0.25,
     PRESSURE_ITERATIONS: mobile ? 10 : 20,
     CURL: 10,
@@ -238,6 +238,7 @@ export function createFluid(canvas: HTMLCanvasElement, opts: FluidOptions = {}):
     frames: 0,
     ambientSplats: 0,
     pointerSplats: 0,
+    scrollSplats: 0,
     lastStepAt: 0,
     fps: 0,
     destroyed: false,
@@ -1256,6 +1257,8 @@ export function createFluid(canvas: HTMLCanvasElement, opts: FluidOptions = {}):
   }))
 
   let lastUpdateTime = Date.now()
+  let lastScrollY = window.scrollY
+  let lastScrollSplat = 0
   let ambientTimer = 0
 
   const update = (): void => {
@@ -1297,6 +1300,17 @@ export function createFluid(canvas: HTMLCanvasElement, opts: FluidOptions = {}):
         splat(w.x, w.y, Math.cos(w.angle) * WANDERER_PUSH, Math.sin(w.angle) * WANDERER_PUSH, w.color, config.AMBIENT_RADIUS_SCALE)
         debug.ambientSplats++
       }
+    }
+    // V4: scroll velocity stirs the coral field — fast scroll lays a
+    // dye ribbon opposite the scroll direction, throttled + capped.
+    const sy = window.scrollY
+    const sdy = sy - lastScrollY
+    lastScrollY = sy
+    if (Math.abs(sdy) > 14 && now - lastScrollSplat > 90) {
+      lastScrollSplat = now
+      const force = Math.max(-2600, Math.min(2600, -sdy * 22))
+      splat(0.15 + Math.random() * 0.7, sdy > 0 ? 0.82 : 0.18, (Math.random() - 0.5) * 500, force, generateColor(), 1.25)
+      debug.scrollSplats++
     }
     applyInputs()
     step(dt)

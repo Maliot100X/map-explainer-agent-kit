@@ -63,7 +63,7 @@ export default function Globe() {
       pulses.push({ mesh, curve, t: Math.random(), speed: 0.12 + Math.random() * 0.1 })
     }
 
-    let mx = 0, my = 0
+    let mx = 0, my = 0, lastScroll = scrollY, scrollSpin = 0
     const onMove = (e: PointerEvent) => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5) }
     addEventListener('pointermove', onMove)
     const resize = () => {
@@ -76,7 +76,12 @@ export default function Globe() {
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05); last = now
       if (!reduced) {
-        group.rotation.y += dt * 0.12
+        // V4: scroll drives spin + zoom; pointer parallax stays.
+        const sy = scrollY, prog = Math.min(sy / Math.max(innerHeight, 1), 1)
+        scrollSpin += (sy - lastScroll) * 0.0016; lastScroll = sy
+        group.rotation.y += dt * 0.12 + scrollSpin; scrollSpin *= 0.88
+        camera.position.z += ((7.2 - prog * 1.7) - camera.position.z) * 0.06
+        group.position.y += ((prog * 0.55) - group.position.y) * 0.06
         group.rotation.x += ((my * 0.35) - group.rotation.x) * 0.04
         group.position.x += ((mx * 0.4) - group.position.x) * 0.04
         for (const p of pulses) { p.t = (p.t + dt * p.speed) % 1; p.mesh.position.copy(p.curve.getPoint(p.t)) }

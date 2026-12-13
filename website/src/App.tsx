@@ -32,7 +32,7 @@ import { SAMPLE_QUESTIONS, answerQuestion } from './kb'
 gsap.registerPlugin(ScrollTrigger)
 
 const Github = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.66 1.54v2.29c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28c1.06.66 1.54 1.54v2.29c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
 )
 const Twitter = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>
@@ -147,6 +147,44 @@ const STEPS = [
   ['Look, then render', 'Contact sheet of stills first — placement cannot be judged from code. Fix, look again, then render the final MP4.'],
 ]
 
+function Magnetic({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  return (
+    <span ref={ref} className="magnetic"
+      onPointerMove={e => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect()
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.28}px,${(e.clientY - r.top - r.height / 2) * 0.28}px)` }}
+      onPointerLeave={() => { if (ref.current) ref.current.style.transform = '' }}>
+      {children}
+    </span>
+  )
+}
+
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ/\\<>#*+'
+function Scramble({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const el = ref.current; if (!el) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0, started = false
+    const io = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting || started) return
+      started = true; io.disconnect()
+      const t0 = performance.now()
+      const tick = (now: number) => {
+        const k = Math.min((now - t0) / 750, 1)
+        const solved = Math.floor(k * text.length)
+        el.textContent = text.slice(0, solved) + [...text.slice(solved)].map(c =>
+          c === ' ' ? ' ' : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]).join('')
+        if (k < 1) raf = requestAnimationFrame(tick); else el.textContent = text
+      }
+      raf = requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); cancelAnimationFrame(raf); el.textContent = text }
+  }, [text])
+  return <span ref={ref}>{text}</span>
+}
+
 function Home({ go }: { go: (t: Tab) => void }) {
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -158,12 +196,53 @@ function Home({ go }: { go: (t: Tab) => void }) {
           scrollTrigger: { trigger: el, start: 'top 86%' },
         })
       })
-      gsap.utils.toArray<HTMLElement>('.step-card').forEach((el, i) => {
-        gsap.fromTo(el, { x: i % 2 ? 60 : -60, opacity: 0 }, {
-          x: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%' },
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!reduced) {
+        // Horizontal tools track (desktop pin; mobile native snap scroll)
+        const mm = gsap.matchMedia()
+        mm.add('(min-width: 768px)', () => {
+          const track = root.current?.querySelector<HTMLElement>('.tools-track')
+          if (!track) return
+          const dist = () => Math.max(0, track.scrollWidth - innerWidth + 80)
+          gsap.to(track, { x: () => -dist(), ease: 'none',
+            scrollTrigger: { trigger: '.tools-pin', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } })
         })
-      })
+        // Pinned how-it-works (Scrolltide selene style): stage pins,
+        // step cards stack in with scroll, HUD counts progress.
+        const cards = gsap.utils.toArray<HTMLElement>('.pin-card')
+        const hudStep = root.current?.querySelector('.hud-step')
+        const hudBar = root.current?.querySelector<HTMLElement>('.hud-bar')
+        gsap.set(cards.slice(1), { yPercent: 125, rotate: 3, opacity: 0 })
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.pin-stage', start: 'top top', end: `+=${cards.length * 75}%`,
+            pin: true, scrub: 0.6, anticipatePin: 1,
+            onUpdate: self => {
+              const idx = Math.min(cards.length, Math.floor(self.progress * cards.length) + 1)
+              if (hudStep) hudStep.textContent = `STEP ${idx} / ${cards.length}`
+              if (hudBar) hudBar.style.transform = `scaleX(${self.progress})`
+            },
+          },
+        })
+        cards.forEach((card, i) => {
+          if (i === 0) { tl.to(card, { scale: 0.92, opacity: 0.14, duration: 1 }, 0.55); return }
+          tl.to(card, { yPercent: 0, rotate: 0, opacity: 1, duration: 1, ease: 'power2.out' }, i - 0.45)
+          if (i < cards.length - 1) tl.to(card, { scale: 0.92, opacity: 0.14, duration: 1 }, i + 0.55)
+        })
+        tl.to({}, { duration: 0.4 })
+        // Scrubbed parallax layers
+        gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach(el => {
+          gsap.to(el, { yPercent: Number(el.dataset.parallax), ease: 'none',
+            scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true } })
+        })
+        // Marquee speeds + skews with scroll velocity
+        const band = root.current?.querySelector<HTMLElement>('.band')
+        if (band) ScrollTrigger.create({ onUpdate: self => {
+          const v = Math.min(Math.abs(self.getVelocity()) / 900, 1)
+          band.style.setProperty('--duration', `${28 - v * 19}s`)
+          band.style.transform = `skewX(${Math.max(-4, Math.min(4, self.getVelocity() / -700))}deg)`
+        } })
+      }
       gsap.to('.hero-globe', {
         yPercent: 18, opacity: 0.35, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
@@ -182,8 +261,8 @@ function Home({ go }: { go: (t: Tab) => void }) {
         <Spotlight className="-top-40 left-0 md:-top-20 md:left-60" fill="#ff6b5b" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-50"><Aurora colorStops={["#ff6b5b","#a78bfa","#2dd4bf"]} amplitude={0.9} blend={0.65} /></div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(18,8,24,.72)_88%)]" />
-        <div className="blob" style={{width:340,height:340,left:'-4%',top:'8%',background:'#ff6b5b'}} />
-        <div className="blob" style={{width:280,height:280,right:'2%',bottom:'6%',background:'#2dd4bf',animationDelay:'-4s'}} />
+        <div className="blob" data-parallax="-46" style={{width:340,height:340,left:'-4%',top:'8%',background:'#ff6b5b'}} />
+        <div className="blob" data-parallax="38" style={{width:280,height:280,right:'2%',bottom:'6%',background:'#2dd4bf',animationDelay:'-4s'}} />
         <div className="relative mx-auto w-full max-w-6xl">
           <p className="hero-in eyebrow">Free · Open source · Runs on your machine</p>
           <h1 className="hero-in grad-text mt-4 max-w-4xl font-[family-name:var(--font-display)] text-[13vw] leading-[0.95] font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
@@ -197,15 +276,10 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <span className="text-white"> No video model. No editor. No stock footage.</span>
           </p>
           <div className="hero-in mt-8 flex flex-wrap items-center gap-3">
-            <a href={X_URL} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black">
-              <Twitter size={18} /> Follow @CLAWRENAi
-            </a>
-            <a href={REPO} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white">
-              <Star size={18} className="text-amber-300" /> Star on GitHub
-            </a>
-            <ShimmerButton onClick={() => go('agent')} className="min-h-12 font-bold">
-              Ask Nekomi, the live guide <ArrowRight size={18} className="ml-2" />
-            </ShimmerButton>
+            <Magnetic><a href={X_URL} target="_blank" rel="noreferrer" className="btn-step inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-black"><Twitter size={18} /> Follow @CLAWRENAi</a></Magnetic>
+            <Magnetic><a href={REPO} target="_blank" rel="noreferrer" className="btn-step glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-bold text-white"><Star size={18} className="text-amber-300" /> Star on GitHub</a></Magnetic>
+            <Magnetic><ShimmerButton onClick={() => go('agent')} className="min-h-12 font-bold">
+              Ask Nekomi, the live guide <ArrowRight size={18} className="ml-2" /></ShimmerButton></Magnetic>
           </div>
           <p className="hero-in mt-5 max-w-xl text-sm text-zinc-400">
             Follow <a className="underline-draw font-semibold text-white" href={X_URL} target="_blank" rel="noreferrer">@CLAWRENAi</a> —
@@ -230,14 +304,14 @@ function Home({ go }: { go: (t: Tab) => void }) {
       {/* DEMOS */}
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-10">
         <p className="reveal eyebrow">Made with this exact setup</p>
-        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl">Watch them play</h2>
+        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl"><Scramble text="Watch them play" /></h2>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {[
             { title: 'The Sahara Feeds the Amazon', meta: '31s · 27.7M tons of dust cross the Atlantic', src: 'https://github.com/user-attachments/assets/fae4c5b2-d2ac-4cd8-b09e-2906de1d3460', poster: '/images/sahara-amazon-cover.jpg', sheet: '/images/sahara-sheet.jpg', code: `${REPO}/blob/main/examples/sahara-amazon/film.js` },
             { title: 'Serbia Factory Explosions', meta: '56s · breaking-news explainer, researched same day', src: 'https://github.com/user-attachments/assets/01650fab-55e2-48e0-90e5-405b0bd09e7d', poster: '/images/serbia-baric-cover.jpg', sheet: '/images/serbia-sheet.jpg', code: `${REPO}/blob/main/examples/serbia-baric/film.js` },
           ].map(v => (
             <Card key={v.title} className="reveal card-lift glass overflow-hidden rounded-3xl border-white/10 bg-transparent py-0">
-              <video controls playsInline preload="metadata" poster={v.poster} src={v.src} className="aspect-[9/16] max-h-[560px] w-full bg-black object-contain" />
+              <video controls playsInline preload="metadata" poster={v.poster} src={v.src} className="hover-zoom aspect-[9/16] max-h-[560px] w-full bg-black object-contain" />
               <div className="p-5">
                 <h3 className="flex items-center gap-2 text-xl font-bold text-white"><Play size={18} className="text-cyan-300" />{v.title}</h3>
                 <p className="mt-1 text-sm text-zinc-400">{v.meta}</p>
@@ -248,13 +322,14 @@ function Home({ go }: { go: (t: Tab) => void }) {
             </Card>
           ))}
         </div>
-        <img src="/images/preview.jpg" alt="Frames from the Sahara to Amazon example film" className="reveal mt-6 w-full rounded-3xl border border-white/10" loading="lazy" />
+        <div className="reveal group mt-6 overflow-hidden rounded-3xl border border-white/10"><img src="/images/preview.jpg" alt="Frames from the Sahara to Amazon example film" className="hover-zoom w-full" loading="lazy" data-parallax="-4" /></div>
       </section>
 
       {/* INSTALL */}
+      {/* INSTALL */}
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-10">
         <p className="reveal eyebrow">Quick install</p>
-        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl">One command. Proven, not promised.</h2>
+        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl"><Scramble text="One command. Proven, not promised." /></h2>
         <p className="reveal mt-4 max-w-2xl leading-relaxed text-zinc-400">
           Prerequisites: <span className="font-mono text-zinc-200">git · Node 18+ · Python 3.10+ · ffmpeg</span>.
           The installer clones the repo, installs the skill exactly as shipped, builds the voice
@@ -278,49 +353,61 @@ function Home({ go }: { go: (t: Tab) => void }) {
         </div>
       </section>
 
-      {/* TOOLS */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-10">
-        <p className="reveal eyebrow">Every tool, explained</p>
-        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl">The kit behind the films</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* TOOLS — horizontal scroll (desktop pinned, mobile snap) */}
+      <section className="tools-pin relative overflow-hidden py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-10">
+          <p className="reveal eyebrow">Every tool, explained · scroll sideways</p>
+          <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl"><Scramble text="The kit behind the films" /></h2>
+        </div>
+        <div className="tools-track mt-10 flex gap-5 overflow-x-auto px-5 pb-4 sm:px-10 md:overflow-visible">
           {TOOLS.map(t => (
-            <SpotlightCard key={t.name} className="reveal card-lift glass rounded-3xl p-6" spotlightColor="rgba(255,107,91,0.28)">
+            <SpotlightCard key={t.name} className="card-lift glass w-[82vw] max-w-[360px] shrink-0 rounded-3xl p-6 sm:w-[360px]" spotlightColor="rgba(255,107,91,0.28)">
               <t.icon size={26} style={{ color: t.color }} />
               <h3 className="mt-4 text-lg font-bold text-white">{t.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t.body}</p>
             </SpotlightCard>
           ))}
-        </div>
-        <div className="reveal mt-6 flex flex-wrap gap-2 font-mono text-xs text-zinc-400">
-          {['zone', 'country', 'wind', 'arrow', 'ring', 'pulse', 'icon', 'label', 'title', 'counter', 'grade', 'source'].map(l => (
-            <Badge key={l} variant="outline" className="font-mono text-zinc-300">{l}</Badge>
-          ))}
-          <span className="px-2 py-1.5 text-zinc-500">— the film.js layer vocabulary</span>
+          <div className="glass flex w-[82vw] max-w-[360px] shrink-0 flex-col justify-center rounded-3xl p-6 sm:w-[360px]">
+            <p className="eyebrow">film.js layer vocabulary</p>
+            <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs text-zinc-400">
+              {['zone', 'country', 'wind', 'arrow', 'ring', 'pulse', 'icon', 'label', 'title', 'counter', 'grade', 'source'].map(l => (
+                <Badge key={l} variant="outline" className="font-mono text-zinc-300">{l}</Badge>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-10">
-        <p className="reveal eyebrow">How it works</p>
-        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl">Topic in. Film out.</h2>
-        <div className="relative mt-12 space-y-5 before:absolute before:top-0 before:bottom-0 before:left-[19px] before:w-px before:bg-gradient-to-b before:from-[#ff6b5b] before:via-[#a78bfa]/60 before:to-[#2dd4bf] sm:before:left-1/2">
-          {STEPS.map(([title, body], i) => (
-            <div key={title} className={`step-card relative flex sm:w-1/2 ${i % 2 ? 'sm:ml-auto sm:pl-12' : 'sm:pr-12 sm:text-right'} pl-12 sm:pl-${i % 2 ? '12' : '0'}`}>
-              <span className={`absolute top-6 left-[11px] h-[17px] w-[17px] rounded-full border-2 border-[#ff6b5b] bg-[#1a0b24] sm:left-auto ${i % 2 ? 'sm:-left-[9px]' : 'sm:-right-[9px]'}`} />
-              <article className="card-lift glass w-full rounded-3xl p-6">
-                <p className="font-mono text-xs tracking-widest text-cyan-300">STEP {i + 1}</p>
-                <h3 className="mt-2 text-xl font-bold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p>
+      {/* HOW IT WORKS — pinned scroll scene */}
+      <section className="pin-stage relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 py-24 sm:px-10">
+        <div className="blob" data-parallax="-30" style={{width:300,height:300,right:'-3%',top:'10%',background:'#a78bfa'}} />
+        <div className="relative mx-auto w-full max-w-4xl">
+          <p className="eyebrow">How it works · keep scrolling</p>
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold grad-text sm:text-5xl"><Scramble text="Topic in. Film out." /></h2>
+          <div className="mt-8 flex items-center gap-4 font-mono text-xs tracking-[.25em] text-zinc-400">
+            <span className="hud-step" style={{color:'var(--peach)'}}>STEP 1 / 6</span>
+            <span className="relative h-[3px] flex-1 overflow-hidden rounded bg-white/10">
+              <span className="hud-bar absolute inset-0 block rounded" style={{background:'linear-gradient(90deg,var(--coral),var(--pink),var(--violet),var(--teal))',transform:'scaleX(0)'}} />
+            </span>
+            <span className="hidden sm:inline">SCROLL</span>
+          </div>
+          <div className="relative mt-8 h-[380px] sm:h-[340px]">
+            {STEPS.map(([title, body], i) => (
+              <article key={title} className="pin-card glass overflow-hidden rounded-3xl p-7 sm:p-10" style={{zIndex:i+1}}>
+                <span className="pointer-events-none absolute -right-2 -bottom-8 font-[family-name:var(--font-display)] text-[150px] leading-none font-extrabold opacity-[.13]" style={{color:['#ff6b5b','#ff7f50','#ff5a8c','#a78bfa','#2dd4bf','#35d6ff'][i]}}>{i+1}</span>
+                <p className="font-mono text-xs tracking-widest" style={{color:['#ff6b5b','#ff7f50','#ff5a8c','#a78bfa','#2dd4bf','#35d6ff'][i]}}>STEP {i + 1} OF 6</p>
+                <h3 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-extrabold text-white sm:text-4xl">{title}</h3>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">{body}</p>
               </article>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-5 py-20 sm:px-10">
         <p className="reveal eyebrow">Questions</p>
-        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white">Before you ask</h2>
+        <h2 className="reveal mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold text-white"><Scramble text="Before you ask" /></h2>
         <Accordion type="single" collapsible className="reveal mt-8 space-y-3">
           {[
             ['Does it cost anything?', 'No. MIT-licensed and fully local: Kokoro voice (Apache-2.0), kokoro-onnx and faster-whisper (MIT), NASA Blue Marble map and Natural Earth shapes (public domain). No API bills, no editor subscription.'],
@@ -382,9 +469,13 @@ function Repos() {
       </p>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         {repos.map((r, i) => (
-          <motion.a key={r.name} href={r.html_url} target="_blank" rel="noreferrer"
+          <motion.div key={r.name}
             initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className={`card-lift glass group block rounded-3xl p-6 ${i === 0 ? 'md:col-span-2' : ''}`}>
+            className={i === 0 ? 'md:col-span-2' : ''}>
+          <CardContainer containerClassName="py-0 w-full h-full" className="w-full h-full">
+          <CardBody className="glass group h-full w-full rounded-3xl p-6">
+          <CardItem translateZ={38} className="w-full">
+          <a href={r.html_url} target="_blank" rel="noreferrer" className="block">
             <div className="flex items-start justify-between gap-4">
               <h3 className="flex items-center gap-2 text-xl font-bold break-all text-white">
                 <FolderGit2 size={20} className="shrink-0 text-cyan-300" />{r.name}
@@ -396,7 +487,11 @@ function Repos() {
               <span>{r.language || 'Code'}</span>
               <span className="inline-flex items-center gap-1 text-cyan-300">Open <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
             </p>
-          </motion.a>
+          </a>
+          </CardItem>
+          </CardBody>
+          </CardContainer>
+          </motion.div>
         ))}
       </div>
       <div className="mt-10 text-center">
@@ -589,8 +684,14 @@ export default function App() {
     return () => { gsap.ticker.remove(raf); lenis.destroy() }
   }, [])
   useEffect(() => { const t = setTimeout(() => ScrollTrigger.refresh(), 350); return () => clearTimeout(t) }, [tab])
+  useEffect(() => {
+    const tween = gsap.to('.scroll-progress', { scaleX: 1, ease: 'none',
+      scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } })
+    return () => { tween.scrollTrigger?.kill(); tween.kill() }
+  }, [tab])
   return (
     <div className="relative min-h-screen">
+      <div className="scroll-progress" aria-hidden="true" />
       <FluidBoundary><CoralFluid /></FluidBoundary>
       <CursorGlow />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-[#1a0b24]/60 backdrop-blur-xl">
